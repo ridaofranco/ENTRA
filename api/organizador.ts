@@ -17,6 +17,11 @@
 // serverless. Con este son 11. Tres endpoints separados habrían quedado a uno
 // del tope, y el próximo mail que haga falta no entraría.
 //
+// ══ MI PLATA ══
+// Las acciones `cobros-*` (saldo del productor, sus datos para cobrar y los
+// pedidos de retiro) viven en api/_cobros.ts y entran por acá porque no hay
+// lugar para otra función. Esas sí piden sesión (Bearer token) y sí escriben.
+//
 // ══ QUÉ NO HACE ══
 // No decide nada. No cambia el rol, no aprueba ni publica: eso pasa en el
 // cliente contra Firestore, con las reglas de siempre. Acá solo se avisa. Por
@@ -30,6 +35,7 @@ import { frenado } from './_rate-limit.js';
 import { usuarioDelRequest, esAdmin } from './_lib/auth-panel.js';
 import { getAdminDb } from './_lib/firebaseAdmin.js';
 import { refPrivado } from './_evento-privado.js';
+import * as cobros from './_cobros.js';
 
 const PUBLIC_URL = process.env.PUBLIC_BASE_URL || 'https://www.entratickets.com';
 
@@ -80,6 +86,31 @@ function limpio(v: unknown, max = 200): string {
 
 export default async function handler(req: any, res: any) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'method_not_allowed' });
+
+  const bodyCobros = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
+  const accionCobros = limpio(bodyCobros.action, 40);
+
+  // ── Mi plata (saldo, datos de cobro y retiros: ver api/_cobros.ts) ─────────
+  // Van antes del freno de mails porque piden la sesión del usuario y no mandan
+  // correo (salvo el aviso de retiro, que sale a ENTRÁ, no a un tercero).
+  if (accionCobros.startsWith('cobros-')) {
+    if (frenado(req, res, 'cobros', 40, 60_000)) return;
+    const u = await usuarioDelRequest(req);
+    if (!u) return res.status(401).json({ error: 'Iniciá sesión de nuevo.' });
+    try {
+      const r =
+        accionCobros === 'cobros-resumen' ? await cobros.resumen(u, bodyCobros)
+        : accionCobros === 'cobros-datos' ? await cobros.guardarDatos(u, bodyCobros)
+        : accionCobros === 'cobros-retiro' ? await cobros.pedirRetiro(u, bodyCobros)
+        : accionCobros === 'cobros-admin-lista' ? await cobros.listarRetiros(u)
+        : accionCobros === 'cobros-admin-marcar' ? await cobros.marcarRetiro(u, bodyCobros)
+        : { status: 400, body: { error: 'accion_desconocida' } };
+      return res.status(r.status).json(r.body);
+    } catch (e) {
+      console.error('[organizador/cobros]', accionCobros, e);
+      return res.status(500).json({ error: 'No se pudo cargar. Probá de nuevo en un momento.' });
+    }
+  }
 
   // Cada llamada manda al menos un mail. Sin freno, esto sirve para bombardear
   // una casilla o para quemarnos la cuota del día.

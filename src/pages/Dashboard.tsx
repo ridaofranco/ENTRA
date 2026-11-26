@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   Plus, DollarSign, Ticket, Calendar, Users, TrendingUp,
-  MapPin, BarChart3, Loader2, Eye, Settings, ChevronRight, Search, Percent, Clock
+  MapPin, BarChart3, Loader2, Eye, Settings, ChevronRight, Search, Percent, Clock, Wallet
 } from 'lucide-react';
 import { collection, query, where, getDocs, doc, getDoc, orderBy, onSnapshot } from 'firebase/firestore';
 import { onAuthStateChanged } from 'firebase/auth';
@@ -12,6 +12,7 @@ import { useAuth } from '@/src/context/AuthContext';
 import { formatCurrency } from '@/src/lib/utils';
 import { estadoOrden } from '@/src/lib/estados';
 import { conPrivado, escucharPrivados, type EventoPrivado } from '@/src/lib/eventoPrivado';
+import MiPlata from '@/src/components/MiPlata';
 
 interface EventData {
   id: string;
@@ -58,7 +59,7 @@ export default function Dashboard() {
   const [recentOrders, setRecentOrders] = useState<OrderData[]>([]);
   const [allOrders, setAllOrders] = useState<OrderData[]>([]);
   const [loading, setLoading] = useState(true);
-  const [activeTab, setActiveTab] = useState<'eventos' | 'ventas' | 'comisiones'>('eventos');
+  const [activeTab, setActiveTab] = useState<'eventos' | 'ventas' | 'plata' | 'comisiones'>('eventos');
   const { profile } = useAuth();
   const isSuperAdmin =
     profile?.role === 'superadmin' || user?.email === 'ridaofrancorg@gmail.com';
@@ -447,7 +448,7 @@ export default function Dashboard() {
 
       {/* Tabs */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <button
             onClick={() => setActiveTab('eventos')}
             className={`flex items-center gap-2 px-5 py-3 rounded-2xl font-bold text-sm transition-all ${
@@ -469,6 +470,17 @@ export default function Dashboard() {
           >
             <BarChart3 className="w-4 h-4" />
             Ultimas Ventas
+          </button>
+          <button
+            onClick={() => setActiveTab('plata')}
+            className={`flex items-center gap-2 px-5 py-3 rounded-2xl font-bold text-sm transition-all ${
+              activeTab === 'plata'
+                ? 'bg-orange-500 text-white'
+                : 'bg-white/5 text-zinc-400 hover:bg-white/10 border border-white/10'
+            }`}
+          >
+            <Wallet className="w-4 h-4" />
+            Mi plata
           </button>
           {isSuperAdmin && (
             <button
@@ -695,6 +707,9 @@ export default function Dashboard() {
           )}
         </motion.div>
       )}
+
+      {/* ==================== MI PLATA (saldo y retiros: src/components/MiPlata.tsx) ==================== */}
+      {activeTab === 'plata' && <MiPlata isAdmin={isSuperAdmin || profile?.role === 'admin'} />}
 
       {/* ==================== MIS COMISIONES TAB (SUPERADMIN ONLY) ==================== */}
       {activeTab === 'comisiones' && isSuperAdmin && (
