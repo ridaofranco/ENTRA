@@ -20,6 +20,7 @@
 // de verdad: Vercel ignora todo lo que empieza con guión bajo.
 import { frenado } from './_rate-limit.js';
 import { filaOrigen } from './_origen.js';
+import { esPedidoWallet, manejarWallet } from './_wallet-rutas.js';
 
 // ⚠️ CON www. El dominio pelado devuelve un 308 hacia `www.somosder.ar` y ese
 // salto no sobrevive adentro de la función: el reenvío falla entero.
@@ -28,6 +29,12 @@ const DESTINO = 'https://www.somosder.ar/api/lead';
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default async function handler(req: any, res: any) {
+  // LA ENTRADA EN LA BILLETERA DEL CELULAR (/api/wallet/...) entra por acá: Vercel no
+  // admite una función número 13 (ver arriba). La ruta de vercel.json la manda con
+  // ?__wallet=...; lo que no llega por esa ruta sigue de largo al lead, igual que
+  // antes. Con los interruptores apagados contesta 404 sin tocar nada. Ver api/_wallet.ts.
+  if (esPedidoWallet(req)) return manejarWallet(req, res);
+
   if (req.method !== 'POST') return res.status(405).json({ error: 'method_not_allowed' });
 
   const body = typeof req.body === 'string' ? safeParse(req.body) : req.body;

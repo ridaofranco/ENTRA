@@ -10,6 +10,7 @@ import { collection, query, where, getDocs, doc, getDoc, updateDoc } from 'fireb
 import { db } from '@/src/lib/firebase';
 import { useAuth } from '@/src/context/AuthContext';
 import { TransferTicketModal } from '@/src/components/TransferTicketModal';
+import { BotonesBilletera, idiomaBilletera } from '@/src/components/BotonesBilletera';
 import { formatCurrency } from '@/src/lib/utils';
 import { calcularTotales, COMISION_POR_DEFECTO } from '@/src/lib/comision';
 import { estadoOrden } from '@/src/lib/estados';
@@ -809,6 +810,10 @@ export default function Profile() {
                             )}
                           </div>
                         </div>
+                        {/* Billetera del celular: no aparece hasta que se prende (api/_wallet.ts). */}
+                        {ticket.status === 'valid' && (ticket as any).transferStatus !== 'pending' && (
+                          <BotonesBilletera codigo={ticket.qrCode} idioma={idiomaBilletera(lang)} />
+                        )}
                         <div className="border-t border-dashed border-white/10 px-6 py-3 flex justify-between items-center text-xs">
                           <span className="text-zinc-500 flex items-center gap-1.5">
                             <Clock className="w-3.5 h-3.5" />

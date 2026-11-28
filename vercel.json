@@ -23,6 +23,14 @@
   ],
   "rewrites": [
     {
+      "source": "/api/wallet",
+      "destination": "/api/lead?__wallet="
+    },
+    {
+      "source": "/api/wallet/:path*",
+      "destination": "/api/lead?__wallet=:path*"
+    },
+    {
       "source": "/__/auth/:path*",
       "destination": "https://gen-lang-client-0748196420.firebaseapp.com/__/auth/:path*"
     },
