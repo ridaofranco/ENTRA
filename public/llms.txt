@@ -192,6 +192,7 @@ Sitio: https://www.entratickets.com
 - [Entrada VIP o general: cómo armar los tipos de entrada de tu evento](https://www.entratickets.com/blog/entrada-vip-o-general-tipos-de-entrada)
 - [Comprar entradas para un grupo de amigos: una compra o cada uno la suya](https://www.entratickets.com/blog/comprar-entradas-para-un-grupo-de-amigos)
 - [Pago rechazado o pendiente al comprar una entrada: qué hacer](https://www.entratickets.com/blog/pago-rechazado-o-pendiente-entrada)
+- [Cambiar la fecha o el lugar de un evento con entradas vendidas](https://www.entratickets.com/blog/cambiar-fecha-o-lugar-de-un-evento-con-entradas-vendidas)
 - [Cómo facturar la venta de entradas de un evento si sos monotributista](https://www.entratickets.com/blog/facturar-venta-de-entradas-monotributista)
 - [Cortesías e invitaciones: cuántas dar y cómo controlarlas](https://www.entratickets.com/blog/cortesias-invitaciones-evento-cuantas-dar)
 - [Cómo elegir una ticketera: qué mirar de las comisiones](https://www.entratickets.com/blog/como-elegir-ticketera-comisiones)
@@ -212,6 +213,7 @@ Sitio: https://www.entratickets.com
 ENTRÁ is an Argentine ticketing platform: it sells tickets for events held in Argentina, priced in Argentine pesos. These guides are native versions of notes from the Spanish blog, for readers in English, Portuguese, French and Italian.
 
 ### English (https://www.entratickets.com/en/blog)
+- [Changing the date or venue of an event after selling tickets](https://www.entratickets.com/en/blog/reschedule-event-change-venue-tickets-sold)
 - [Ticket payment declined or pending: what to do](https://www.entratickets.com/en/blog/ticket-payment-declined-or-pending)
 - [Buying tickets for a group of friends](https://www.entratickets.com/en/blog/buying-tickets-for-a-group-of-friends)
 - [VIP or general admission: how to set up the ticket types for your event](https://www.entratickets.com/en/blog/vip-or-general-admission-ticket-types)
@@ -337,6 +339,7 @@ ENTRÁ is an Argentine ticketing platform: it sells tickets for events held in A
 - [You paid and your ticket never reached your email: what to do](https://www.entratickets.com/en/blog/ticket-email-not-received)
 
 ### Português (https://www.entratickets.com/pt/blog)
+- [Mudar a data ou o local de um evento com ingressos vendidos](https://www.entratickets.com/pt/blog/mudar-data-ou-local-do-evento-ingressos-vendidos)
 - [Pagamento do ingresso recusado ou pendente: o que fazer](https://www.entratickets.com/pt/blog/pagamento-ingresso-recusado-ou-pendente)
 - [Comprar ingressos para um grupo de amigos](https://www.entratickets.com/pt/blog/comprar-ingressos-para-grupo-de-amigos)
 - [Ingresso VIP ou pista: como montar os tipos de ingresso do seu evento](https://www.entratickets.com/pt/blog/ingresso-vip-ou-pista-tipos-de-ingresso)
@@ -462,6 +465,7 @@ ENTRÁ is an Argentine ticketing platform: it sells tickets for events held in A
 - [Você pagou e o ingresso não chegou no e-mail: o que fazer](https://www.entratickets.com/pt/blog/ingresso-nao-chegou-no-email)
 
 ### Français (https://www.entratickets.com/fr/blog)
+- [Changer la date ou le lieu d’un événement avec des billets vendus](https://www.entratickets.com/fr/blog/changer-date-ou-lieu-evenement-billets-vendus)
 - [Paiement du billet refusé ou en attente : que faire](https://www.entratickets.com/fr/blog/paiement-billet-refuse-ou-en-attente)
 - [Acheter des billets pour un groupe d’amis](https://www.entratickets.com/fr/blog/acheter-billets-pour-un-groupe-amis)
 - [Billet VIP ou standard : comment organiser les types de billets de votre événement](https://www.entratickets.com/fr/blog/billet-vip-ou-standard-types-de-billets)
@@ -587,6 +591,7 @@ ENTRÁ is an Argentine ticketing platform: it sells tickets for events held in A
 - [Vous avez payé et le billet n’est pas arrivé par e-mail : que faire](https://www.entratickets.com/fr/blog/billet-pas-recu-par-email)
 
 ### Italiano (https://www.entratickets.com/it/blog)
+- [Cambiare la data o il luogo di un evento con biglietti venduti](https://www.entratickets.com/it/blog/cambiare-data-o-luogo-evento-biglietti-venduti)
 - [Pagamento del biglietto rifiutato o in sospeso: cosa fare](https://www.entratickets.com/it/blog/pagamento-biglietto-rifiutato-o-in-sospeso)
 - [Comprare biglietti per un gruppo di amici](https://www.entratickets.com/it/blog/comprare-biglietti-per-un-gruppo-di-amici)
 - [Biglietto VIP o normale: come organizzare i tipi di biglietto del tuo evento](https://www.entratickets.com/it/blog/biglietto-vip-o-normale-tipi-di-biglietto)

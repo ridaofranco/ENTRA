@@ -44,6 +44,13 @@
       "pt": "bingo-ou-jantar-em-clube-de-bairro"
     },
     {
+      "es": "cambiar-fecha-o-lugar-de-un-evento-con-entradas-vendidas",
+      "en": "reschedule-event-change-venue-tickets-sold",
+      "fr": "changer-date-ou-lieu-evenement-billets-vendus",
+      "it": "cambiare-data-o-luogo-evento-biglietti-venduti",
+      "pt": "mudar-data-ou-local-do-evento-ingressos-vendidos"
+    },
+    {
       "es": "capacidad-habilitada-cuantas-entradas-vender",
       "en": "venue-capacity-how-many-tickets-to-sell",
       "fr": "jauge-autorisee-combien-billets-vendre",
