@@ -275,6 +275,13 @@
       "pt": "ingresso-original-ou-falso-revenda"
     },
     {
+      "es": "entrada-rechazada-en-la-puerta-que-hacer",
+      "en": "ticket-rejected-at-the-door",
+      "fr": "billet-refuse-a-l-entree-evenement",
+      "it": "biglietto-rifiutato-all-ingresso-evento",
+      "pt": "ingresso-recusado-na-entrada-do-evento"
+    },
+    {
       "es": "entrada-vip-o-general-tipos-de-entrada",
       "en": "vip-or-general-admission-ticket-types",
       "fr": "billet-vip-ou-standard-types-de-billets",
