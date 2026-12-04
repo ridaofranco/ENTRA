@@ -48,19 +48,22 @@ service cloud.firestore {
       // Solo el email VERIFICADO por Firebase Auth (no el campo del doc, que el
       // propio usuario puede editar). Antes esto permitía leer tickets/órdenes de
       // cualquiera cambiándose el email del perfil (IDOR de datos personales).
-      return isAuthenticated() && request.auth.token.email == email;
+      // 4/12/2026: se exige además que el mail esté VERIFICADO. Sin esto alcanzaba con
+      // crear una cuenta con mail y clave usando la dirección de otra persona (sin
+      // confirmarla) para leer sus entradas y sus compras hechas como invitado.
+      return isAuthenticated() && request.auth.token.email_verified == true && request.auth.token.email == email;
     }
 
     function isSuperAdmin() {
       return isAuthenticated() && 
-        (request.auth.token.email == "ridaofrancorg@gmail.com" ||
+        ((request.auth.token.email == "ridaofrancorg@gmail.com" && request.auth.token.email_verified == true) ||
          (exists(/databases/$(database)/documents/users/$(request.auth.uid)) && 
           get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'superadmin'));
     }
 
     function isAdmin() {
       return isAuthenticated() && 
-        (request.auth.token.email == "ridaofrancorg@gmail.com" ||
+        ((request.auth.token.email == "ridaofrancorg@gmail.com" && request.auth.token.email_verified == true) ||
          (exists(/databases/$(database)/documents/users/$(request.auth.uid)) && 
           get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role in ['admin', 'superadmin']));
     }
@@ -215,7 +218,10 @@ service cloud.firestore {
                     (request.resource.data.organizerId == request.auth.uid || isAdmin()) &&
                     (!('commissionPercent' in request.resource.data) || isAdmin()) &&
                     request.resource.data.status == 'pending';
-      allow update: if ((isOwner(resource.data.organizerId) || isAdmin()) && isValidEvent(request.resource.data) && comisionSoloAdmin()) || isStockUpdate();
+      // 4/12/2026: se saca `|| isStockUpdate()`. La reserva de eventos gratuitos la
+      // hace el servidor (api/create-payment.ts, en transacción); el navegador ya no
+      // toca el stock, y la regla dejaba que cualquiera, sin sesión, lo cambiara.
+      allow update: if (isOwner(resource.data.organizerId) || isAdmin()) && isValidEvent(request.resource.data) && comisionSoloAdmin();
       allow delete: if isAdmin();
     }
 
@@ -237,10 +243,11 @@ service cloud.firestore {
       // cliente se permite crear tickets únicamente en dos casos legítimos:
       //   1) cortesías: el organizador del evento (o un admin) emite entradas de regalo;
       //   2) reservas de eventos GRATUITOS (no hay cobro que burlar).
+      // 4/12/2026: se saca la rama de eventos gratuitos. Esas entradas las emite el
+      // servidor; la regla dejaba que cualquiera, sin sesión, creara entradas válidas.
       allow create: if isValidTicket(request.resource.data) && (
         isAdmin() ||
-        isOwner(get(/databases/$(database)/documents/events/$(request.resource.data.eventId)).data.organizerId) ||
-        get(/databases/$(database)/documents/events/$(request.resource.data.eventId)).data.get('isFree', false) == true
+        isOwner(get(/databases/$(database)/documents/events/$(request.resource.data.eventId)).data.organizerId)
       );
       allow update: if isAuthenticated() && (
         isAdmin() ||
@@ -286,7 +293,7 @@ service cloud.firestore {
       // Ahora solo las ve el que la envió, el destinatario (por email verificado) o un admin.
       allow read: if isAuthenticated() && (
         resource.data.fromUserId == request.auth.uid ||
-        resource.data.toUserEmail == request.auth.token.email ||
+        (request.auth.token.email_verified == true && resource.data.toUserEmail == request.auth.token.email) ||
         (resource.data.get('toUserId', '') == request.auth.uid) ||
         isAdmin()
       );
@@ -316,7 +323,8 @@ service cloud.firestore {
         isAdmin() || 
         isOwner(get(/databases/$(database)/documents/events/$(resource.data.eventId)).data.organizerId)
       );
-      allow create: if isValidOrder(request.resource.data);
+      // 4/12/2026: las órdenes las crea solo el servidor (api/create-payment.ts).
+      allow create: if false;
     }
 
     // Credenciales de MercadoPago del productor (token de cobro con split/marketplace).
@@ -335,7 +343,8 @@ service cloud.firestore {
 
     match /email_logs/{logId} {
       // Lo crea el checkout (incluso invitados) al registrar el resultado del envío.
-      allow create: if isValidEmailLog(request.resource.data);
+      // 4/12/2026: los registros de envío los escribe solo el servidor.
+      allow create: if false;
       // Solo el admin o el organizador del evento pueden ver los registros de envío.
       allow read: if isAuthenticated() && (
         isAdmin() ||
@@ -361,13 +370,9 @@ service cloud.firestore {
         && isValidDiscount(request.resource.data)
         && (
           // Caso 1: el organizador del evento o un admin está editando el código
+          // 4/12/2026: se saca el «caso 2» (cualquier usuario sumaba un uso). El uso lo
+          // suma el servidor al emitir; la regla dejaba agotar un código ajeno.
           (get(/databases/$(database)/documents/events/$(resource.data.eventId)).data.organizerId == request.auth.uid || isAdmin())
-          ||
-          // Caso 2: un comprador está incrementando usedCount exactamente en 1 (aplicando el código)
-          (
-            request.resource.data.diff(resource.data).affectedKeys().hasOnly(['usedCount', 'updatedAt'])
-            && request.resource.data.usedCount == resource.data.usedCount + 1
-          )
         );
 
       // DELETE: solo el organizador del evento o un admin
@@ -377,7 +382,9 @@ service cloud.firestore {
 
     match /coupons/{couponId} {
       allow read: if true;
-      allow create, update, delete: if isOrganizer();
+      // 4/12/2026: la app no usa esta colección; cualquier usuario podía pasarse a
+      // organizador y escribir acá. Queda solo para administradores.
+      allow create, update, delete: if isAdmin();
     }
 
     match /reviews/{reviewId} {
