@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { Link, useParams, useNavigate } from 'react-router-dom';
 import {
@@ -16,6 +16,7 @@ import {
   getDocs, 
   onSnapshot, 
   updateDoc, 
+  setDoc,
   addDoc,
   deleteDoc,
   deleteField,
@@ -30,6 +31,7 @@ import { estadoOrden, estadoTicket } from '@/src/lib/estados';
 import { uploadEventImage } from '@/src/lib/imageUpload';
 import { EVENT_CATEGORIES } from '@/src/lib/categories';
 import { eventPath } from '@/src/lib/slug';
+import { conPrivado, escucharPrivado, COLECCION_PRIVADA, type EventoPrivado } from '@/src/lib/eventoPrivado';
 
 interface TicketType {
   type: string;
@@ -143,7 +145,21 @@ export default function EventDashboard() {
   const navigate = useNavigate();
   const { user: authUser, profile } = useAuth();
   const [user, setUser] = useState<any>(null);
-  const [event, setEvent] = useState<EventData | null>(null);
+  // El evento como está en la cartelera y, aparte, lo privado (mail del
+  // productor, vendido y facturado), que vive en `event_private`.
+  const [eventoCartelera, setEvent] = useState<EventData | null>(null);
+  const [privado, setPrivado] = useState<EventoPrivado | null>(null);
+  const event = useMemo(
+    () => (eventoCartelera ? conPrivado(eventoCartelera, privado) : null),
+    [eventoCartelera, privado],
+  );
+  // Lo vendido y facturado se guarda en el documento privado, no en la cartelera.
+  const guardarContadores = (ev: EventData, ticketsSold: number, totalRevenue: number) =>
+    setDoc(
+      doc(db, COLECCION_PRIVADA, ev.id),
+      { organizerId: (ev as any).organizerId || '', ticketsSold, totalRevenue, updatedAt: Timestamp.now() },
+      { merge: true },
+    );
   const [orders, setOrders] = useState<OrderData[]>([]);
   const [tickets, setTickets] = useState<any[]>([]);
   const [discountCodes, setDiscountCodes] = useState<any[]>([]);
@@ -383,6 +399,7 @@ export default function EventDashboard() {
       }
       setLoading(false);
     });
+    const unsubPrivado = escucharPrivado(id, setPrivado);
 
     // 2. Orders listener
     const qOrders = query(collection(db, 'orders'), where('eventId', '==', id));
@@ -434,6 +451,7 @@ export default function EventDashboard() {
 
     return () => {
       unsubEvent();
+      unsubPrivado();
       unsubOrders();
       unsubTickets();
       unsubDiscounts();
@@ -814,9 +832,11 @@ export default function EventDashboard() {
       // Envío REAL del email de cortesía (antes estaba simulado con console.log).
       if (courtesySendEmail) {
         try {
+          // Con la sesión del que opera el panel: el envío de mails está cerrado
+          // a quien no sea el servidor, un administrador o el dueño del evento.
           await fetch('/api/send-ticket-email', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: await headersConSesion(),
             body: JSON.stringify({
               eventId: event.id,
               eventTitle: event.title,
@@ -1185,15 +1205,17 @@ El equipo de ENTRÁ`;
       );
 
       // 3) Update event counters (only for paid tickets, not courtesies)
-      const updates: any = {
+      await updateDoc(doc(db, 'events', event.id), {
         tickets: newTickets,
         updatedAt: Timestamp.now(),
-      };
+      });
       if (!ticketToRefund.isCourtesy) {
-        updates.ticketsSold = Math.max(0, (Number(event.ticketsSold) || 0) - 1);
-        updates.totalRevenue = Math.max(0, (Number(event.totalRevenue) || 0) - (Number(ticketToRefund.price) || 0));
+        await guardarContadores(
+          event,
+          Math.max(0, (Number(event.ticketsSold) || 0) - 1),
+          Math.max(0, (Number(event.totalRevenue) || 0) - (Number(ticketToRefund.price) || 0)),
+        );
       }
-      await updateDoc(doc(db, 'events', event.id), updates);
 
       await logAction('REFUND_TICKET', 'tickets', ticketToRefund.id, {
         buyer: ticketToRefund.buyerName || 'Sin nombre',
@@ -1262,10 +1284,13 @@ El equipo de ENTRÁ`;
 
       await updateDoc(doc(db, 'events', event.id), {
         tickets: restoredTickets,
-        ticketsSold: Math.max(0, (Number(event.ticketsSold) || 0) - paidCount),
-        totalRevenue: Math.max(0, (Number(event.totalRevenue) || 0) - paidRevenue),
         updatedAt: now,
       });
+      await guardarContadores(
+        event,
+        Math.max(0, (Number(event.ticketsSold) || 0) - paidCount),
+        Math.max(0, (Number(event.totalRevenue) || 0) - paidRevenue),
+      );
 
       await logAction('REFUND_ALL_TICKETS', 'events', event.id, {
         refunded: activeTickets.length,
