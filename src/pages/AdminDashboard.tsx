@@ -376,9 +376,11 @@ export default function AdminDashboard() {
       if (esAprobacion && anterior) {
         // Sin await: el evento ya está publicado, que es lo que importa. Si el
         // mail falla, no puede hacer que la publicación parezca fallida.
+        // Con la sesión del administrador: el servidor no manda este mail sin ella.
+        const idToken = await user?.getIdToken?.().catch(() => '');
         fetch('/api/organizador', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'application/json', ...(idToken ? { Authorization: `Bearer ${idToken}` } : {}) },
           body: JSON.stringify({
             action: 'event-approved',
             eventId,
