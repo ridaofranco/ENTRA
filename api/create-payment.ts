@@ -20,6 +20,7 @@ import { randomUUID } from 'crypto';
 import { getAdminDb } from './_lib/firebaseAdmin.js';
 import { frenado } from './_rate-limit.js';
 import { resolverDias, gruposDeEmision } from './_dias.js';
+import { refPrivado, privadoActualizado } from './_evento-privado.js';
 
 // Comisión de ENTRÁ, de respaldo. El valor REAL lo pone Franco desde el panel y
 // vive en Firestore (`platform_config/settings.commissionPercent`). Este número
@@ -421,6 +422,9 @@ export default async function handler(req: any, res: any) {
           const ev: any = evSnap.data() || {};
           // Lectura del cupón antes de cualquier escritura (regla de Firestore).
           const discSnap = discountRef ? await tx.get(discountRef) : null;
+          // Lo reservado se cuenta en el documento privado del evento, no en la cartelera.
+          const privRef = refPrivado(db, String(eventId));
+          const privSnap = await tx.get(privRef);
           const evTickets: any[] = Array.isArray(ev.tickets) ? ev.tickets : [];
 
           // 1) validar y descontar stock (los gratis también se agotan)
@@ -435,9 +439,9 @@ export default async function handler(req: any, res: any) {
           });
           tx.update(eventSnap.ref, {
             tickets: updatedTickets,
-            ticketsSold: (ev.ticketsSold || 0) + totalQty,
             updatedAt: Timestamp.now(),
           });
+          tx.set(privRef, privadoActualizado(privSnap, ev, { entradas: totalQty, facturado: 0 }), { merge: true });
 
           // 2) emitir tickets (un QR por jornada si es per_day; uno para todo si no)
           for (const it of normalizedItems) {
