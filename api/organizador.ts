@@ -27,6 +27,9 @@ import { alerta } from './_alerta.js';
 import { deliver } from './_mailer.js';
 import { sendWelcomeProducerEmail, sendEventApprovedEmail } from './_event-mails.js';
 import { frenado } from './_rate-limit.js';
+import { usuarioDelRequest, esAdmin } from './_lib/auth-panel.js';
+import { getAdminDb } from './_lib/firebaseAdmin.js';
+import { refPrivado } from './_evento-privado.js';
 
 const PUBLIC_URL = process.env.PUBLIC_BASE_URL || 'https://www.entratickets.com';
 
@@ -88,7 +91,13 @@ export default async function handler(req: any, res: any) {
   try {
     // ── 1) El productor activó su cuenta ─────────────────────────────────────
     if (action === 'welcome') {
-      const email = limpio(body.email, 160).toLowerCase();
+      // 4/12/2026: el mail de bienvenida sale solo a la dirección de la sesión
+      // que lo pide. Antes se mandaba a la dirección que viniera en el pedido,
+      // sin sesión: cualquiera podía hacer salir mails con la marca de ENTRÁ a
+      // la casilla que quisiera.
+      const quien = await usuarioDelRequest(req);
+      if (!quien) return res.status(401).json({ ok: false, error: 'No autorizado' });
+      const email = limpio(quien.email, 160).toLowerCase();
       if (!email.includes('@')) return res.status(200).json({ ok: true });
       await sendWelcomeProducerEmail({ email, nombre: limpio(body.nombre, 80) });
       // A ENTRÁ también: saber que hay un productor nuevo es información
@@ -145,9 +154,16 @@ export default async function handler(req: any, res: any) {
 
     // ── 3) ENTRÁ aprobó el evento ────────────────────────────────────────────
     if (action === 'event-approved') {
-      const email = limpio(body.organizerEmail, 160).toLowerCase();
-      if (!email.includes('@')) return res.status(200).json({ ok: true });
+      // 4/12/2026: solo un administrador puede hacer salir este mail, y la
+      // dirección se toma del documento privado del evento (el mail del
+      // productor ya no está en el documento público ni se acepta del pedido).
+      const quien = await usuarioDelRequest(req);
+      if (!esAdmin(quien)) return res.status(401).json({ ok: false, error: 'No autorizado' });
       const eventId = limpio(body.eventId, 60);
+      if (!eventId) return res.status(200).json({ ok: true });
+      const privado = await refPrivado(getAdminDb(), eventId).get();
+      const email = limpio(privado.exists ? (privado.data() as any)?.organizerEmail : '', 160).toLowerCase();
+      if (!email.includes('@')) return res.status(200).json({ ok: true });
       await sendEventApprovedEmail({
         email,
         nombre: limpio(body.organizerName, 80),
