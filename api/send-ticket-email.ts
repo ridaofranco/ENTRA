@@ -341,16 +341,11 @@ export default async function handler(req: any, res: any) {
     );
   }
 
-  // ⚠️⚠️ OJO ANTES DE CARGAR INTERNAL_API_SECRET EN VERCEL ⚠️⚠️
-  // El webhook de MercadoPago manda el header (mp-webhook.ts), pero el CHECKOUT y
-  // el panel del productor llaman a este endpoint DESDE EL NAVEGADOR
-  // (src/pages/Checkout.tsx y src/pages/EventDashboard.tsx) y no pueden mandarlo,
-  // porque un secreto en el browser no es un secreto. O sea que el día que se
-  // cargue esa variable, esos dos flujos van a empezar a recibir 401 y el mail no
-  // va a salir por ahí. El flujo de compra PAGA no se ve afectado (ese pasa por el
-  // webhook), pero sí el de eventos gratis y el reenvío manual desde el panel.
-  // Está anotado en PENDIENTES-DER-MASTER.md: hay que mover esos dos llamados a
-  // un endpoint de servidor antes de cerrar el candado.
+  // 4/12/2026: INTERNAL_API_SECRET quedó cargada en Vercel. Las compras pagas y
+  // las reservas gratuitas mandan el secreto desde el servidor (_emitir-entradas.ts
+  // y create-payment.ts); el panel del productor (cortesías, reenvío y corrección
+  // de destinatario) manda la sesión de quien lo opera. El checkout ya no llama a
+  // este endpoint desde el navegador.
 
   // Freno de abuso para el caso de hoy, que es el endpoint todavía abierto: sin la
   // variable cargada esto sigue siendo un relay de mail público. El freno no lo
