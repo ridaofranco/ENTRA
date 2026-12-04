@@ -20,6 +20,7 @@ import { randomUUID } from 'crypto';
 import { getAdminDb } from './_lib/firebaseAdmin.js';
 import { alerta } from './_alerta.js';
 import { diasDeLaOrden, gruposDeEmision } from './_dias.js';
+import { refPrivado, privadoActualizado } from './_evento-privado.js';
 
 const BASE_URL = process.env.PUBLIC_BASE_URL || 'https://www.entratickets.com';
 
@@ -123,6 +124,9 @@ export async function emitirOrdenPagada(
       ? db.collection('discount_codes').doc(String(orderData.discountCodeId))
       : null;
     const discountSnap = discountRef ? await tx.get(discountRef) : null;
+    // Lo vendido y facturado va al documento privado del evento, no a la cartelera.
+    const privRef = refPrivado(db, String(orderData.eventId));
+    const privSnap = await tx.get(privRef);
 
     const eventTickets: any[] = Array.isArray(event.tickets) ? event.tickets : [];
     // Los días salen de la ORDEN (lo que eligió y pagó el comprador, validado en
@@ -148,10 +152,13 @@ export async function emitirOrdenPagada(
 
     tx.update(eventRef, {
       tickets: updatedTickets,
-      ticketsSold: (event.ticketsSold || 0) + totalQty,
-      totalRevenue: (event.totalRevenue || 0) + (orderData.subtotal || 0),
       updatedAt: Timestamp.now(),
     });
+    tx.set(
+      privRef,
+      privadoActualizado(privSnap, event, { entradas: totalQty, facturado: Number(orderData.subtotal) || 0 }),
+      { merge: true },
+    );
 
     // 2) emitir tickets (un QR por jornada si es per_day; uno para todo si no)
     for (const it of items) {
