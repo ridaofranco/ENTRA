@@ -341,11 +341,12 @@ export default async function handler(req: any, res: any) {
     );
   }
 
-  // 4/12/2026: INTERNAL_API_SECRET quedó cargada en Vercel. Las compras pagas y
-  // las reservas gratuitas mandan el secreto desde el servidor (_emitir-entradas.ts
-  // y create-payment.ts); el panel del productor (cortesías, reenvío y corrección
-  // de destinatario) manda la sesión de quien lo opera. El checkout ya no llama a
-  // este endpoint desde el navegador.
+  // 4/12/2026: ya no queda ningún llamado que se rompa al cargar
+  // INTERNAL_API_SECRET en Vercel. Las compras pagas y las reservas gratuitas
+  // mandan el secreto desde el servidor (_emitir-entradas.ts y create-payment.ts);
+  // el panel del productor (cortesías, reenvío y corrección de destinatario) manda
+  // la sesión de quien lo opera, y el checkout dejó de llamar a este endpoint
+  // desde el navegador. Lo único que falta es cargar la variable.
 
   // Freno de abuso para el caso de hoy, que es el endpoint todavía abierto: sin la
   // variable cargada esto sigue siendo un relay de mail público. El freno no lo
