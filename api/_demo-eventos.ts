@@ -41,9 +41,6 @@ const BASE_DEMO = {
   location: 'Palermo, CABA',
   organizerId: 'demo',
   organizerName: 'ENTRÁ',
-  organizerEmail: 'soporte@entratickets.com',
-  ticketsSold: 0,
-  totalRevenue: 0,
   hidden: false,
 };
 
