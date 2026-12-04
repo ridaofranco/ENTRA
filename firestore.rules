@@ -117,8 +117,12 @@ service cloud.firestore {
       return !request.resource.data.diff(resource.data).affectedKeys().hasAny(['commissionPercent']) || isAdmin();
     }
 
+    // 4/12/2026: `organizerEmail`, `ticketsSold` y `totalRevenue` ya no se aceptan
+    // en el evento (viven en `event_private`). Se suman `reminderSentAt` y
+    // `reminderSentCount` y los de cancelación, que escribe el servidor: sin
+    // ellos en la lista, el productor no podía editar un evento ya recordado.
     function isValidEvent(data) {
-      return hasOnlyAllowedFields(['id', 'title', 'description', 'date', 'endDate', 'location', 'venue', 'latitude', 'longitude', 'price', 'image', 'category', 'organizerId', 'organizerEmail', 'organizerName', 'tickets', 'status', 'featured', 'minAge', 'refundPolicy', 'maxPerPurchase', 'createdAt', 'updatedAt', 'deletedAt', 'ticketsSold', 'totalRevenue', 'allowTransfer', 'customFields', 'organizerPlan', 'commissionRate', 'commissionPercent', 'officialSaleLaunched', 'isDateTBD', 'isTimeTBD', 'isVenueTBD', 'isMultiDay', 'days', 'entryMode', 'isFree', 'hidden']) &&
+      return hasOnlyAllowedFields(['id', 'title', 'description', 'date', 'endDate', 'location', 'venue', 'latitude', 'longitude', 'price', 'image', 'category', 'organizerId', 'organizerName', 'tickets', 'status', 'featured', 'minAge', 'refundPolicy', 'maxPerPurchase', 'createdAt', 'updatedAt', 'deletedAt', 'allowTransfer', 'customFields', 'organizerPlan', 'commissionRate', 'commissionPercent', 'officialSaleLaunched', 'isDateTBD', 'isTimeTBD', 'isVenueTBD', 'isMultiDay', 'days', 'entryMode', 'isFree', 'hidden', 'reminderSentAt', 'reminderSentCount', 'reminderSentDays', 'cancelledAt', 'cancelledBy', 'cancelNotifiedAt', 'cancelNotifiedCount', 'cancelNotifyFailed']) &&
              (!('title' in data) || (data.title is string && data.title.size() < 100)) &&
              (!('venue' in data) || (data.venue is string && data.venue.size() < 100)) &&
              (!('date' in data) || data.date is timestamp) &&
