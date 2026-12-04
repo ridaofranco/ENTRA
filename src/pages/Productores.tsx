@@ -179,8 +179,8 @@ export default function Productores() {
               desc: "Crear evento, cupos, descuentos, cortesías, control de puerta. Simple y sin vueltas."
             },
             {
-              title: "Tu marca, no la nuestra.",
-              desc: "White Label premium. Tus compradores te compran a vos directo, reforzando tu propia identidad."
+              title: "Tu evento, con tu nombre.",
+              desc: "La página de venta muestra tu flyer, tu nombre como organizador y los datos de tu evento, y la compartís con tu propio link."
             }
           ].map((item, i) => (
             <motion.div
@@ -220,7 +220,7 @@ export default function Productores() {
 
           <div className="lg:col-span-7 space-y-6">
             {[
-              "Te creamos tu cuenta de organizador.",
+              "Creás tu cuenta y activás el panel de productor.",
               "Cargás tu evento.",
               "Compartís el link — tu público compra sin crearse cuenta.",
               "Cobrás y controlás la puerta."
