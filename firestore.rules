@@ -135,6 +135,13 @@ service cloud.firestore {
              (!('entryMode' in data) || data.entryMode in ['per_day', 'whole_event']);
     }
 
+    function isValidEventPrivate(data) {
+      return hasOnlyAllowedFields(['organizerId', 'organizerEmail', 'ticketsSold', 'totalRevenue', 'createdAt', 'updatedAt']) &&
+             data.organizerId is string &&
+             (!('ticketsSold' in data) || data.ticketsSold is number) &&
+             (!('totalRevenue' in data) || data.totalRevenue is number);
+    }
+
     function isValidTicket(data) {
       return hasOnlyAllowedFields(['id', 'orderId', 'eventId', 'eventTitle', 'buyerId', 'buyerName', 'buyerEmail', 'buyerPhone', 'buyerDni', 'ticketType', 'price', 'finalPricePaid', 'isCourtesy', 'courtesyReason', 'qrCode', 'qrImage', 'status', 'createdAt', 'refundedAt', 'refundedBy', 'purchasedAt', 'transferredTo', 'transferredAt', 'transferredFrom', 'transferStatus', 'transferToken', 'transferToEmail', 'validDays', 'usedDays']) &&
              (data.buyerId == 'guest' || (isAuthenticated() && data.buyerId == request.auth.uid) || isAdmin()) &&
@@ -223,6 +230,28 @@ service cloud.firestore {
       // toca el stock, y la regla dejaba que cualquiera, sin sesión, lo cambiara.
       allow update: if (isOwner(resource.data.organizerId) || isAdmin()) && isValidEvent(request.resource.data) && comisionSoloAdmin();
       allow delete: if isAdmin();
+    }
+
+    // 4/12/2026 · LO QUE NO ES PÚBLICO DE UN EVENTO.
+    // El documento de `events` lo lee cualquiera (es la cartelera), y Firestore no
+    // deja ocultar campos de un documento legible. Por eso el mail del productor y
+    // lo vendido y facturado viven acá, en un documento con el mismo id del evento,
+    // que solo leen el productor dueño y un administrador. Los contadores los
+    // escribe el servidor al emitir; el productor los toca al devolver una entrada.
+    match /event_private/{eventId} {
+      allow read: if isAuthenticated() && (isOwner(resource.data.organizerId) || isAdmin());
+      allow create: if isVerified() && isValidEventPrivate(request.resource.data) && (
+        isAdmin() ||
+        (request.resource.data.organizerId == request.auth.uid &&
+         getAfter(/databases/$(database)/documents/events/$(eventId)).data.organizerId == request.auth.uid &&
+         request.resource.data.get('ticketsSold', 0) == 0 &&
+         request.resource.data.get('totalRevenue', 0) == 0)
+      );
+      allow update: if isAuthenticated() && isValidEventPrivate(request.resource.data) && (
+        isAdmin() ||
+        (isOwner(resource.data.organizerId) && request.resource.data.organizerId == resource.data.organizerId)
+      );
+      allow delete: if false;
     }
 
     match /checkins/{checkinId} {
