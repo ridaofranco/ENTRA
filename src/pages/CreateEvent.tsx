@@ -22,7 +22,8 @@ import {
   Link as LinkIcon,
   Users
 } from 'lucide-react';
-import { collection, setDoc, doc, getDoc, Timestamp } from 'firebase/firestore';
+import { collection, writeBatch, doc, getDoc, Timestamp } from 'firebase/firestore';
+import { COLECCION_PRIVADA } from '@/src/lib/eventoPrivado';
 import { db, handleFirestoreError, OperationType } from '@/src/lib/firebase';
 import { useAuth } from '@/src/context/AuthContext';
 import { logAction } from '@/src/services/auditService';
@@ -308,18 +309,29 @@ export default function CreateEvent() {
         })),
         customFields: customFields.filter(cf => cf.label.trim() !== ''), // solo guardamos los que tengan label
         organizerId: user.uid,
-        organizerEmail: user.email || '',
         organizerName: profile?.displayName || user.displayName || 'Organizador',
         commissionRate: commissionRate, // Snapshot de la tasa al crear
-        ticketsSold: 0,
-        totalRevenue: 0,
         status: 'pending',
         officialSaleLaunched: false,
         createdAt: Timestamp.now(),
         updatedAt: Timestamp.now(),
       };
       
-      await setDoc(eventRef, eventData);
+      // El mail del productor y los contadores de venta no van en el documento
+      // del evento (es público: es la cartelera), van en `event_private`, que
+      // solo leen el productor y un administrador. Se crean juntos o ninguno.
+      const organizerEmail = user.email || '';
+      const alta = writeBatch(db);
+      alta.set(eventRef, eventData);
+      alta.set(doc(db, COLECCION_PRIVADA, eventId), {
+        organizerId: user.uid,
+        organizerEmail,
+        ticketsSold: 0,
+        totalRevenue: 0,
+        createdAt: Timestamp.now(),
+        updatedAt: Timestamp.now(),
+      });
+      await alta.commit();
 
       // Log the action
       await logAction('CREATE_EVENT_PENDING', 'events', eventId, { title: eventData.title });
@@ -353,7 +365,7 @@ export default function CreateEvent() {
                 .reduce((s: number, t: any) => s + (Number(t.price) || 0) * (Number(t.available) || 0), 0)
                 .toLocaleString('es-AR')}`,
           organizerName: eventData.organizerName,
-          organizerEmail: eventData.organizerEmail,
+          organizerEmail,
         }),
       }).catch(() => {});
 
