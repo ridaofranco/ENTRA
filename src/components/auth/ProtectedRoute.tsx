@@ -39,9 +39,11 @@ function ProducerActivationScreen() {
       await updateRole('organizer');
       // El perfil se refresca solo por el contexto y la ruta deja de rebotar.
       // Aviso de bienvenida: si falla, no se toca la activacion, que ya paso.
+      // Con la sesión: el servidor manda la bienvenida solo al mail de esta cuenta.
+      const idToken = await user?.getIdToken?.().catch(() => '');
       fetch('/api/organizador', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', ...(idToken ? { Authorization: `Bearer ${idToken}` } : {}) },
         body: JSON.stringify({
           action: 'welcome',
           email: user?.email || '',
