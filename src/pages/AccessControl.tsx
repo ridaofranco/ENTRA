@@ -107,7 +107,9 @@ export default function AccessControl() {
     if (isSuperAdmin) {
       q = query(collection(db, 'events'));
     } else {
-      q = query(collection(db, 'events'), where('organizerEmail', '==', user.email));
+      // Por el id de la cuenta y no por el mail: el mail del productor ya no está
+      // en el documento público del evento.
+      q = query(collection(db, 'events'), where('organizerId', '==', user.uid));
     }
 
     const unsubscribe = onSnapshot(q, (snapshot) => {
