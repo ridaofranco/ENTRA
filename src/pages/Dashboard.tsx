@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { Link, useNavigate } from 'react-router-dom';
 import {
@@ -11,6 +11,7 @@ import { db, auth } from '@/src/lib/firebase';
 import { useAuth } from '@/src/context/AuthContext';
 import { formatCurrency } from '@/src/lib/utils';
 import { estadoOrden } from '@/src/lib/estados';
+import { conPrivado, escucharPrivados, type EventoPrivado } from '@/src/lib/eventoPrivado';
 
 interface EventData {
   id: string;
@@ -46,7 +47,14 @@ interface OrderData {
 export default function Dashboard() {
   const navigate = useNavigate();
   const [user, setUser] = useState<any>(null);
-  const [events, setEvents] = useState<EventData[]>([]);
+  // Los eventos tal cual están en la cartelera, y aparte lo privado de cada uno
+  // (mail del productor, vendido y facturado), que vive en `event_private`.
+  const [eventosCartelera, setEvents] = useState<EventData[]>([]);
+  const [privados, setPrivados] = useState<Record<string, EventoPrivado>>({});
+  const events = useMemo(
+    () => eventosCartelera.map((e) => conPrivado(e, privados[e.id])),
+    [eventosCartelera, privados],
+  );
   const [recentOrders, setRecentOrders] = useState<OrderData[]>([]);
   const [allOrders, setAllOrders] = useState<OrderData[]>([]);
   const [loading, setLoading] = useState(true);
@@ -131,7 +139,9 @@ export default function Dashboard() {
     if (isSuperAdmin) {
       eventsQuery = query(collection(db, 'events'));
     } else {
-      eventsQuery = query(collection(db, 'events'), where('organizerEmail', '==', user.email));
+      // Por el id de la cuenta y no por el mail: el mail del productor ya no está
+      // en el documento público del evento.
+      eventsQuery = query(collection(db, 'events'), where('organizerId', '==', user.uid));
     }
 
     const unsubEvents = onSnapshot(eventsQuery, (snap) => {
@@ -159,7 +169,9 @@ export default function Dashboard() {
       setLoading(false);
     });
 
-    return () => unsubEvents();
+    const unsubPrivados = escucharPrivados({ uid: user.uid, esAdmin: isSuperAdmin }, setPrivados);
+
+    return () => { unsubEvents(); unsubPrivados(); };
   }, [user, profile]);
 
   const loadOrders = async (eventIds: string[]) => {
@@ -187,7 +199,7 @@ export default function Dashboard() {
   };
 
   // ==================== COMPUTED STATS ====================
-  // Fuente de verdad: el documento del evento. event.ticketsSold y event.totalRevenue
+  // Fuente de verdad: el documento privado del evento (`event_private`). ticketsSold y totalRevenue
   // se actualizan en tiempo real por Checkout (suma) y por EventDashboard handleRefundTicket (resta).
   // Esto es lo que asegura que refund/venta/nuevo evento refresquen el dashboard automáticamente.
   const confirmedOrders = allOrders.filter(o => o.status === 'confirmed');
