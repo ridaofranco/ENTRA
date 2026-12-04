@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import {
   Users, Calendar, Ticket, TrendingUp, Loader, ChevronDown, Clock,
@@ -7,6 +7,7 @@ import {
 import { Link } from 'react-router-dom';
 import { useAuth } from '@/src/context/AuthContext';
 import { db } from '@/src/lib/firebase';
+import { conPrivado, escucharPrivados, type EventoPrivado } from '@/src/lib/eventoPrivado';
 import { collection, getDocs, doc, updateDoc, setDoc, getDoc, Timestamp, onSnapshot, deleteField } from 'firebase/firestore';
 import { Card } from '@/src/components/ui/card';
 import { Button } from '@/src/components/ui/button';
@@ -67,7 +68,14 @@ export default function AdminDashboard() {
   const { user, profile, loading: authLoading } = useAuth();
 
   const [users, setUsers] = useState<UserData[]>([]);
-  const [events, setEvents] = useState<EventData[]>([]);
+  // Los eventos como están en la cartelera y, aparte, lo privado de cada uno
+  // (mail del productor, vendido y facturado), que vive en `event_private`.
+  const [eventosCartelera, setEvents] = useState<EventData[]>([]);
+  const [privados, setPrivados] = useState<Record<string, EventoPrivado>>({});
+  const events = useMemo(
+    () => eventosCartelera.map((e) => conPrivado(e, privados[e.id])),
+    [eventosCartelera, privados],
+  );
   const [orders, setOrders] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [fetchError, setFetchError] = useState<string | null>(null);
@@ -145,6 +153,9 @@ export default function AdminDashboard() {
         console.error('[AdminDashboard] Events listener error:', error);
       });
 
+      // 2b. Lo privado de cada evento (mail del productor, vendido y facturado)
+      const unsubPrivados = escucharPrivados({ uid: user?.uid || '', esAdmin: true }, setPrivados);
+
       // 3. Orders listener
       const unsubOrders = onSnapshot(collection(db, 'orders'), (snap) => {
         const ordersData = snap.docs.map(d => ({ id: d.id, ...d.data() }));
@@ -156,6 +167,7 @@ export default function AdminDashboard() {
       return () => {
         unsubUsers();
         unsubEvents();
+        unsubPrivados();
         unsubOrders();
       };
     }
