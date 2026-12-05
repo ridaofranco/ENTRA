@@ -15,7 +15,8 @@
 // ══ LAS CUENTAS ══
 // Lo del productor es `subtotal - discountAmount` de cada orden confirmada: la
 // comisión de ENTRÁ y el costo del procesador los paga el comprador encima
-// (api/create-payment.ts, paso 4). Las órdenes devueltas no suman.
+// (api/create-payment.ts, paso 4). Las órdenes devueltas no suman, y tampoco las
+// que no tienen un pago real de MercadoPago (reservas gratuitas y pruebas viejas).
 //   · marketplace: true  → MercadoPago ya se lo pagó directo al productor.
 //                           Se muestra, pero NO es saldo en ENTRÁ.
 //   · marketplace: false → lo cobró ENTRÁ. Es saldo. Queda RETENIDO hasta
@@ -95,8 +96,17 @@ function finDelEvento(ev: any): number | null {
   return aMs(ev?.date);
 }
 
-/** Lo que le corresponde al productor de una orden. */
+/**
+ * Lo que le corresponde al productor de una orden.
+ *
+ * Solo cuenta la orden que tiene un pago real de MercadoPago (`mpPaymentId`, que
+ * escribe api/_emitir-entradas.ts al confirmar el cobro). En la base quedan
+ * órdenes viejas de prueba, de antes de que existiera el cobro real, que figuran
+ * confirmadas con paymentMethod 'pending' o 'demo' y nunca tuvieron plata
+ * detrás: si sumaran, un productor vería saldo para retirar que nadie cobró.
+ */
 function netoOrden(o: any): number {
+  if (!o?.mpPaymentId) return 0;
   const sub = Number(o?.subtotal) || 0;
   const desc = Number(o?.discountAmount) || 0;
   return Math.max(0, Math.round(sub - desc));
