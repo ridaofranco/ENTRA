@@ -159,6 +159,7 @@ const FIJAS: Array<[string, string, string]> = [
   ['/blog/entrada-rechazada-en-la-puerta-que-hacer', 'monthly', '0.6'],
   ['/blog/pausar-o-cerrar-la-venta-de-entradas', 'monthly', '0.6'],
   ['/blog/fiesta-de-cumpleanos-con-entrada-como-cobrarla', 'monthly', '0.6'],
+  ['/blog/reembolsar-una-entrada-a-un-comprador', 'monthly', '0.6'],
   // Páginas por público (28/10/2026): HTML estáticos en public/vender-entradas.
   ['/vender-entradas', 'monthly', '0.7'],
   ['/vender-entradas/como-funciona', 'monthly', '0.8'],

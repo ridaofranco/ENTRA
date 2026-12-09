@@ -737,6 +737,13 @@
       "pt": "melhor-dia-e-horario-para-evento"
     },
     {
+      "es": "reembolsar-una-entrada-a-un-comprador",
+      "en": "refund-a-ticket-to-a-buyer",
+      "fr": "rembourser-un-billet-a-un-acheteur",
+      "it": "rimborsare-un-biglietto-a-un-acquirente",
+      "pt": "reembolsar-ingresso-ao-comprador"
+    },
+    {
       "es": "regalar-entradas-para-las-fiestas",
       "en": "give-event-tickets-as-holiday-gift",
       "fr": "offrir-billets-fetes-de-fin-annee",
