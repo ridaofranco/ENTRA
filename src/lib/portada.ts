@@ -39,7 +39,7 @@ export const PORTADA = {
   pasos: [
     'Creás tu cuenta y activás el panel de productor.',
     'Cargás el evento: fecha, lugar, flyer y cada tipo de entrada con su precio y su cupo.',
-    'Lo revisamos antes de publicarlo, normalmente el mismo día, y te avisamos por mail.',
+    'Lo revisamos antes de publicarlo y te avisamos por mail cuando queda a la venta.',
     'Compartís el link. Tu público compra sin crearse una cuenta y recibe la entrada por mail con su QR.',
     'El día del evento escaneás cada QR con la cámara del celular. Cada código vale una sola vez.',
   ],
@@ -139,7 +139,7 @@ export const PORTADA = {
     },
     {
       q: '¿Cuánto tarda en publicarse mi evento?',
-      a: 'Cada evento pasa por una revisión antes de publicarse, normalmente el mismo día. Te avisamos por mail apenas queda a la venta.',
+      a: 'Depende del momento en que lo cargues, porque cada evento lo revisa una persona del equipo antes de publicarlo. Te avisamos por mail apenas queda a la venta; si ya anunciaste una fecha de apertura, cargalo con unos días de margen.',
     },
     {
       q: '¿Mis compradores tienen que crearse una cuenta?',
