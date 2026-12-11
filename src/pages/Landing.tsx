@@ -92,7 +92,7 @@ export default function Landing() {
             className="space-y-8"
           >
             <div className="space-y-4">
-              <h1 className="text-[clamp(2rem,11vw,3rem)] sm:text-7xl md:text-8xl lg:text-[100px] font-heading font-black tracking-tighter leading-[0.9] sm:leading-[0.85] uppercase select-none break-words">
+              <h1 className="text-[clamp(2rem,9vw,3rem)] sm:text-7xl md:text-8xl lg:text-[100px] font-heading font-black tracking-tighter leading-[0.9] sm:leading-[0.85] uppercase select-none break-words">
                 {/* Qué es ENTRÁ, dentro del h1 y en chico: el título grande es de marca y no
                     dice «ticketera» ni «vender entradas», que es como nos buscan. */}
                 <span className="block text-[10px] sm:text-xs font-sans font-bold tracking-[0.2em] leading-normal text-primary mb-5">
