@@ -29,7 +29,7 @@ export const PORTADA = {
   cobro: [
     'Crear la cuenta y cargar el evento no tiene costo.',
     'Vos ponés el precio de cada entrada y cobrás el 100% de ese precio.',
-    'Quien compra paga el cargo de servicio, del 8% + IVA sobre el precio de la entrada, y el procesamiento del pago. Lo ve desglosado en el checkout antes de pagar.',
+    'Quien compra paga el cargo de servicio y el procesamiento del pago. Lo ve desglosado en el checkout antes de pagar.',
     'El pago lo procesa Mercado Pago. Conectás tu cuenta desde el panel y cada venta entra directo a tu Mercado Pago.',
     'Cuándo tenés la plata disponible depende del medio de cobro. En Argentina es Mercado Pago, y se libera en los plazos de Mercado Pago según tu cuenta.',
     'En los eventos gratuitos la reserva no tiene ningún cargo.',
@@ -131,7 +131,7 @@ export const PORTADA = {
   preguntas: [
     {
       q: '¿Cuánto cuesta vender entradas online con ENTRÁ?',
-      a: 'Crear la cuenta y cargar el evento no tiene costo, y cobrás el 100% del precio que le ponés a cada entrada. El cargo de servicio, del 8% + IVA sobre el precio de la entrada, y el procesamiento del pago los paga quien compra, con el desglose a la vista en el checkout antes de pagar.',
+      a: 'Crear la cuenta y cargar el evento no tiene costo, y cobrás el 100% del precio que le ponés a cada entrada. El cargo de servicio y el procesamiento del pago los paga quien compra, con el desglose a la vista en el checkout antes de pagar.',
     },
     {
       q: '¿Cuándo cobro la plata de las entradas?',
