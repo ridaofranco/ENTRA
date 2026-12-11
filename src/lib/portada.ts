@@ -143,8 +143,8 @@ export const PORTADA = {
       a: 'Depende del momento en que lo cargues, porque cada evento lo revisa una persona del equipo antes de publicarlo. Te avisamos por mail apenas queda a la venta; si ya anunciaste una fecha de apertura, cargalo con unos días de margen.',
     },
     {
-      q: '¿Mis compradores tienen que crearse una cuenta?',
-      a: 'No. Se compra sin crear una cuenta y la entrada llega por mail con su QR. El pago lo procesa Mercado Pago.',
+      q: '¿Mis compradores tienen que crearse una cuenta o bajar una aplicación?',
+      a: 'No. Se compra sin crear una cuenta, la entrada llega por mail con su QR y en la puerta se muestra desde el celular, sin bajar ninguna aplicación. El pago lo procesa Mercado Pago.',
     },
     {
       q: '¿Necesito comprar lectores para controlar la puerta?',

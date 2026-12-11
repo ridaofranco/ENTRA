@@ -16,6 +16,10 @@ const faqs: { q: string; a: string; nota?: { href: string; texto: string } }[] =
     a: 'Con el QR de tu entrada, que mostrás desde el celular. Lo tenés en tres lugares: en el mail de confirmación (el QR viene dentro del mensaje y además hay un PDF adjunto con todas las entradas de la compra), en la pantalla de confirmación apenas terminás de comprar, y en "Mis Tickets" dentro de tu perfil. En la puerta se escanea una sola vez: si el mismo código se intenta usar de nuevo, el sistema lo rechaza.'
   },
   {
+    q: '¿Tengo que bajar alguna aplicación para entrar?',
+    a: 'No. ENTRÁ no tiene aplicación y no hace falta bajar nada. La entrada te llega por mail, con el QR dentro del mensaje y un PDF adjunto, y en la puerta mostrás ese QR desde el celular. Si compraste sin crearte una cuenta, con el mail alcanza.'
+  },
+  {
     q: 'No me llegó la entrada, ¿qué hago?',
     a: 'La entrada se emite cuando el pago queda aprobado: si Mercado Pago lo dejó pendiente de acreditación, el mail sale solo cuando se acredita. Si el pago ya está aprobado, buscá en tu correo por el nombre del evento o por la palabra ENTRÁ (revisá Spam y, si usás Gmail, la pestaña Promociones). Si aun así no aparece, entrá a tu perfil: la entrada está ahí igual, mirá la pregunta de abajo. Y si escribiste mal tu mail al comprar, escribinos por WhatsApp con tu nombre, tu DNI y el número de orden que quedó en la pantalla de confirmación: esa corrección la hacemos nosotros a mano.',
     nota: { href: '/blog/no-me-llego-la-entrada-al-mail', texto: 'Qué hacer si no te llegó la entrada al mail' }
@@ -46,7 +50,7 @@ const faqs: { q: string; a: string; nota?: { href: string; texto: string } }[] =
   },
   {
     q: 'Soy organizador, ¿cuándo cobro la plata de las entradas?',
-    a: 'El plazo depende del medio de cobro. En Argentina se cobra con Mercado Pago: conectás tu cuenta desde el panel, cada venta entra directo a tu Mercado Pago y la plata queda disponible en los plazos de Mercado Pago, según tu cuenta y el medio con que pagó cada persona. Ese plazo no lo fija ENTRÁ: miralo en tu cuenta de Mercado Pago antes de comprometer pagos a proveedores.'
+    a: 'El plazo depende del medio de cobro. En Argentina se cobra con Mercado Pago: conectás tu cuenta desde el panel, cada venta entra directo a tu Mercado Pago en el momento del pago, sin pasar por ENTRÁ, y la plata queda disponible en los plazos de Mercado Pago, según tu cuenta y el medio con que pagó cada persona. Ese plazo no lo fija ENTRÁ: miralo en tu cuenta de Mercado Pago antes de comprometer pagos a proveedores.'
   }
 ];
 
