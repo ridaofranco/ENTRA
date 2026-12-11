@@ -42,6 +42,10 @@
       "destination": "/api/sitemap"
     },
     {
+      "source": "/baja-avisos",
+      "destination": "/api/lead?accion=baja"
+    },
+    {
       "source": "/blog",
       "destination": "/blog/index.html"
     },

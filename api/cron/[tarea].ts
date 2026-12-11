@@ -20,6 +20,7 @@
 import { correrRecordatorioEvento } from '../_cron-recordatorio.js';
 import { correrEventosDemo } from '../_cron-demos.js';
 import { correrReconciliarPagos } from '../_cron-reconciliar.js';
+import { correrAvisoCarrito } from '../_cron-carrito.js';
 import { usuarioDelRequest, esAdmin } from '../_lib/auth-panel.js';
 
 // El nombre de la tarea es el último tramo de la URL. Agregar una tarea nueva es
@@ -46,6 +47,10 @@ const TAREAS: Record<string, () => Promise<any>> = {
   // Conviene correrla seguido (cada 5 minutos): cada corrida es la diferencia
   // entre que alguien tenga su entrada o siga esperándola sin que nadie sepa.
   'reconciliar-pagos': correrReconciliarPagos,
+  // Aviso de compra sin terminar (api/_cron-carrito.ts). APAGADO salvo que
+  // AVISO_CARRITO valga «on» o «prueba»; apagado no lee Firestore. Para que
+  // corra solo hay que sumarlo al despachador de Cloudflare (cada hora alcanza).
+  'aviso-carrito': correrAvisoCarrito,
 };
 
 export default async function handler(req: any, res: any) {
