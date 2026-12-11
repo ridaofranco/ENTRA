@@ -36,7 +36,7 @@ const faqs = [
   },
   {
     q: 'Soy organizador, ¿cómo publico un evento?',
-    a: 'Creás tu cuenta, activás el panel de productor desde ahí mismo y cargás tu evento: fecha, lugar, flyer, tipos de entrada y cupo. Antes de publicarlo lo revisamos, normalmente el mismo día, y te avisamos por mail apenas queda a la venta. Después, desde el panel seguís las ventas, generás cortesías y códigos de descuento, y controlás la puerta con el escáner de QR. Si necesitás una mano en cualquier momento, escribinos a soporte@entratickets.com.'
+    a: 'Creás tu cuenta, activás el panel de productor desde ahí mismo y cargás tu evento: fecha, lugar, flyer, tipos de entrada y cupo. Antes de publicarlo lo revisamos y te avisamos por mail apenas queda a la venta. Después, desde el panel seguís las ventas, generás cortesías y códigos de descuento, y controlás la puerta con el escáner de QR. Si necesitás una mano en cualquier momento, escribinos a soporte@entratickets.com.'
   },
   {
     q: 'Soy organizador, ¿cuándo cobro la plata de las entradas?',

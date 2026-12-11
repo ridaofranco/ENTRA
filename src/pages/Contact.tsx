@@ -71,7 +71,7 @@ export default function Contact() {
               Hablemos de tu <span className="orange-text-gradient">Próximo Evento</span>
             </h1>
             <p className="text-xl text-muted-foreground leading-relaxed">
-              Estamos acá para ayudarte a que tu evento sea un éxito. Escribinos y nuestro equipo se pondrá en contacto con vos en menos de 24hs.
+              Escribinos por este formulario o al mail de abajo y te contesta alguien del equipo. Si tu consulta es por una entrada que compraste, en Ayuda están las respuestas a lo que más nos preguntan.
             </p>
           </div>
 
@@ -116,7 +116,7 @@ export default function Contact() {
             <div className="text-center py-10">
               <div className="text-3xl font-heading font-black uppercase tracking-tighter mb-4">Listo, nos llegó</div>
               <p className="text-lg text-muted-foreground leading-relaxed">
-                Te escribimos a la casilla que dejaste, dentro de las 24 horas hábiles.
+                Te vamos a contestar a la casilla que dejaste.
                 Revisá también el correo no deseado, por las dudas.
               </p>
             </div>

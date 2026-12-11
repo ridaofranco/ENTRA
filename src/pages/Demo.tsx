@@ -23,18 +23,18 @@ const whatsappNumber = '5491171540675';
 const whatsappUrl = `https://wa.me/${whatsappNumber}?text=Hola!%20Vi%20la%20demo%20de%20ENTR%C3%81%20y%20quiero%20saber%20m%C3%A1s`;
 
 const features = [
-  { icon: Calendar, title: 'Eventos de varios días', desc: 'Festivales y ciclos multi-jornada. El asistente elige a qué días va. Un QR por día o un solo QR para todo el evento — vos decidís.' },
-  { icon: DollarSign, title: 'Gratis o pago', desc: 'Cobrás con tarjeta o lo dejás como reserva sin cargo. Si es pago, vos cobrás el 100% — los costos los paga el comprador, a la vista.' },
-  { icon: QrCode, title: 'QR único antifraude', desc: 'Cada entrada tiene un QR único que no se clona. Si la persona no puede ir, la transfiere de forma oficial y el QR anterior deja de existir.' },
-  { icon: ScanLine, title: 'Control de acceso en la mano', desc: 'Validás en la puerta desde el celular: escáner de QR o búsqueda por apellido/DNI/mail. El ticket se quema y no se puede reusar.' },
-  { icon: Mail, title: 'Mail + PDF de marca', desc: 'Al comprar, le llega el mail con el QR y el ticket en PDF, con tu estética. Profesional, no parece improvisado.' },
-  { icon: Smartphone, title: 'Sin fricción', desc: 'El público compra en segundos, sin crearse cuenta. Pensado mobile-first, porque casi todos compran desde el celular.' },
+  { icon: Calendar, title: 'Eventos de varios días', desc: 'Para festivales y ciclos de varias jornadas. Quien compra elige a qué días va, y vos decidís si recibe un QR por día o uno solo para todo el evento.' },
+  { icon: DollarSign, title: 'Gratis o pago', desc: 'El evento puede ser pago, con Mercado Pago, o gratuito con reserva sin cargo. Si es pago, cobrás el 100% de tu precio y los costos los paga el comprador, que los ve antes de pagar.' },
+  { icon: QrCode, title: 'Un QR por entrada', desc: 'Cada entrada tiene su propio QR y se valida una sola vez. Si la persona no puede ir, la transfiere desde su perfil y el QR anterior deja de servir.' },
+  { icon: ScanLine, title: 'Control de acceso', desc: 'En la puerta validás desde el celular, con el escáner de QR o buscando por apellido, DNI o mail. Una entrada ya usada no vuelve a pasar.' },
+  { icon: Mail, title: 'Mail y PDF', desc: 'Apenas compra, a la persona le llega un mail con el QR y la entrada en PDF, con el flyer y los datos de tu evento.' },
+  { icon: Smartphone, title: 'Compra desde el celular', desc: 'Tu público compra sin crearse una cuenta. La compra está pensada primero para el celular, que es desde donde compra casi todo el mundo.' },
 ];
 
 const steps = [
-  { n: '01', title: 'Creás tu evento', desc: 'Cargás fecha(s), horarios, entradas y precios (o lo dejás gratis). Listo en minutos.' },
-  { n: '02', title: 'Compartís el link', desc: 'Tu público entra, elige los días y reserva o compra. Le llega el QR al instante.' },
-  { n: '03', title: 'Controlás la puerta', desc: 'Escaneás los QR desde el celular en tiempo real. Sabés quién entró, cuándo y a qué jornada.' },
+  { n: '01', title: 'Creás tu evento', desc: 'Cargás la fecha o las fechas, los horarios y cada tipo de entrada con su precio, o lo marcás como gratuito.' },
+  { n: '02', title: 'Compartís el link', desc: 'Tu público entra, elige los días y reserva o compra. El QR le llega por mail apenas termina.' },
+  { n: '03', title: 'Controlás la puerta', desc: 'Escaneás los QR desde el celular y en el panel ves quién entró, a qué hora y a qué jornada.' },
 ];
 
 export default function Demo() {
@@ -53,7 +53,7 @@ export default function Demo() {
               La ticketera que<br /><span className="orange-text-gradient">controlás vos.</span>
             </h1>
             <p className="text-lg text-muted-foreground font-sans max-w-2xl mx-auto leading-relaxed mt-8">
-              Vendé o reservá entradas, validá en la puerta y quedate con tu data y tu plata. Eventos de uno o varios días, gratis o pagos, con QR antifraude. Así funciona ENTRÁ:
+              Con ENTRÁ vendés o reservás entradas para eventos de uno o varios días, pagos o gratuitos, y las validás en la puerta desde el celular. Abajo podés probarlo con un evento de ejemplo.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center mt-10">
               <Link to={DEMO_GRATIS_PATH} className="w-full sm:w-auto">
@@ -126,7 +126,7 @@ export default function Demo() {
             <Ticket className="w-8 h-8" />
           </div>
           <h2 className="text-3xl md:text-4xl font-heading font-black tracking-tighter uppercase text-white" style={{ lineHeight: '1.1' }}>
-            Probalo vos mismo.
+            Probalo vos
           </h2>
           <p className="text-muted-foreground font-sans leading-relaxed mt-5 max-w-xl mx-auto">
             Entrá a un evento de ejemplo, elegí tus días, reservá tu lugar y mirá cómo te llega el QR. Es la misma experiencia que va a tener tu público.
@@ -134,7 +134,7 @@ export default function Demo() {
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 mt-8 text-xs text-muted-foreground font-sans">
             <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-primary" /> Sin registro obligatorio</span>
             <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-primary" /> QR al instante</span>
-            <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-primary" /> Multi-día y gratis</span>
+            <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-primary" /> Evento gratuito de varios días</span>
           </div>
           {/* Dos caminos, porque muestran cosas distintas: el gratis recorre todo sin
               que se mueva un peso, y el pago es el único que enseña el checkout real
@@ -162,9 +162,9 @@ export default function Demo() {
       <section className="max-w-7xl mx-auto px-6 py-12">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
           {[
-            { icon: ShieldCheck, title: 'Antifraude', desc: 'QR único, no clonable, con transferencia oficial.' },
-            { icon: Users, title: 'Tu data, tuya', desc: 'Quién compró, cuándo y a qué día. Exportable.' },
-            { icon: DollarSign, title: 'Cobrás el 100%', desc: 'La comisión la paga el comprador, no vos.' },
+            { icon: ShieldCheck, title: 'Las entradas', desc: 'Cada entrada tiene su QR y se transfiere solo de forma oficial.' },
+            { icon: Users, title: 'Tus compradores', desc: 'Ves quién compró, cuándo y para qué día, y lo podés exportar.' },
+            { icon: DollarSign, title: 'Cobrás el 100%', desc: 'La comisión la paga quien compra la entrada.' },
           ].map((b, i) => (
             <div key={i} className="flex items-start gap-4 p-6 rounded-2xl bg-white/[0.02] border border-white/5">
               <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary shrink-0">
@@ -186,8 +186,8 @@ export default function Demo() {
             ¿Lo querés para<br />tu evento?
           </h2>
           <p className="text-muted-foreground font-sans leading-relaxed mt-6 max-w-md mx-auto">
-            Activás tu cuenta y cargás tu evento ahora mismo, sin esperar a nadie. Lo revisamos
-            y lo publicamos. Si necesitás una mano, escribinos.
+            Activás tu cuenta y cargás el evento cuando quieras. Lo revisamos antes de publicarlo,
+            y si te trabás en algún paso nos escribís por WhatsApp.
           </p>
           {/* El primario es el alta directa. WhatsApp queda para la duda: antes era al
               revés y el que ya estaba decidido tenía que esperar una respuesta. */}
