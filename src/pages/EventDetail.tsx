@@ -12,6 +12,7 @@ import { comisionGlobal, comisionDeEvento, calcularTotales, COMISION_POR_DEFECTO
 import PosterFallback from '@/src/components/PosterFallback';
 import { resolveEventId } from '@/src/lib/slug';
 import { useLang, textos, dateLocale } from '@/src/lib/i18n';
+import { quedanPocas } from '@/src/lib/stock';
 
 interface TicketType {
   type: string;
@@ -590,8 +591,9 @@ export default function EventDetail() {
                     } else if (!isVisible) {
                       statusLabel = t.evento.estadoProximaTanda;
                       statusClasses = "text-zinc-400 border-white/10 bg-white/5";
-                    } else if (tk.available < 10) {
-                      statusLabel = t.evento.estadoUltimos;
+                    } else if (quedanPocas(tk) !== null) {
+                      // El número real de lo que queda de esta tanda (src/lib/stock.ts).
+                      statusLabel = t.evento.estadoQuedan(quedanPocas(tk) as number);
                       statusClasses = "text-orange-400 border-orange-500/20 bg-orange-950/10";
                     }
 

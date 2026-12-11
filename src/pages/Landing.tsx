@@ -14,6 +14,7 @@ import PortadaOrganizadores from '@/src/components/PortadaOrganizadores';
 import { eventPath } from '@/src/lib/slug';
 import { cn, isEventFinished } from '@/src/lib/utils';
 import { useLang, textos, dateLocale } from '@/src/lib/i18n';
+import { quedanPocasEvento } from '@/src/lib/stock';
 
 interface Event {
   id: string;
@@ -152,15 +153,15 @@ export default function Landing() {
               // cartelera que arranca y una que parece vacía.
               const destacado = featuredEvents.length <= 2;
               const tks: any[] = (event as any).tickets || [];
-              const totalAvail = tks.reduce((s, t) => s + (Number(t.available) || 0), 0);
+              const quedan = quedanPocasEvento(event as any);
               const soldOut = tks.length > 0 && tks.every(t => (Number(t.available) || 0) <= 0);
               let statusText = t.home.abierto;
               let statusClasses = "border-primary/20 text-primary";
               if (soldOut) {
                 statusText = t.home.agotado;
                 statusClasses = "border-white/10 text-muted-foreground";
-              } else if (totalAvail > 0 && totalAvail < 10) {
-                statusText = t.home.ultimos;
+              } else if (quedan !== null) {
+                statusText = t.home.quedan(quedan);
                 statusClasses = "border-orange-500/30 text-orange-400 bg-orange-950/20";
               }
 

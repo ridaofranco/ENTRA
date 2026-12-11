@@ -17,6 +17,7 @@ import { eventPath } from '@/src/lib/slug';
 import { useAuth } from '@/src/context/AuthContext';
 import { formatCurrency, isEventFinished } from '@/src/lib/utils';
 import { useLang, textos, dateLocale } from '@/src/lib/i18n';
+import { quedanPocasEvento } from '@/src/lib/stock';
 
 interface TicketType {
   type: string;
@@ -356,11 +357,10 @@ export default function Comprar() {
             {filteredEvents.map((event, i) => {
               const apaisado = [1, 2, 4].includes(filteredEvents.length);
               const soldOut = isSoldOut(event);
-              // Stock real disponible (suma de todos los tipos de entrada) — para el
-              // badge de "últimas entradas", que antes se ponía falsamente al 2º evento.
-              const totalAvailable = Array.isArray(event.tickets)
-                ? event.tickets.reduce((s: number, t: any) => s + (Number(t.available) || 0), 0)
-                : 0;
+              // «Quedan N entradas»: el total real de lo que está a la venta ahora,
+              // solo si ya es chico (src/lib/stock.ts). Las tandas cerradas o que
+              // todavía no abrieron no cuentan.
+              const quedan = quedanPocasEvento(event as any);
               const status = event.status || 'active';
               const isDeleted = status === 'deleted';
               const isScheduled = status === 'scheduled';
@@ -390,8 +390,8 @@ export default function Comprar() {
               } else if (isPaused) {
                 badgeText = t.cartelera.badgePausado;
                 badgeClasses = "border-yellow-500/20 text-yellow-500 bg-yellow-950/20";
-              } else if (totalAvailable > 0 && totalAvailable <= 15) {
-                badgeText = t.cartelera.badgeUltimas;
+              } else if (quedan !== null) {
+                badgeText = t.cartelera.badgeQuedan(quedan);
                 badgeClasses = "border-orange-500/30 text-orange-400 bg-orange-950/20";
               }
 
