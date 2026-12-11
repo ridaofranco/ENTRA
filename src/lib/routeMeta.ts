@@ -32,7 +32,7 @@ const HOME: MetaRuta = {
 
 const EVENTOS: MetaRuta = {
   title: 'Eventos con entradas a la venta | ENTRÁ',
-  description: 'Fiestas, recitales, obras y eventos con entradas a la venta en ENTRÁ. Comprás online, ves el precio final antes de pagar y entrás con el QR desde el celular.',
+  description: 'Fiestas, recitales, obras y más eventos con entradas a la venta en ENTRÁ. Ves el precio final antes de pagar y entrás con el QR desde el celular.',
   canonical: '/eventos',
   archivo: 'eventos',
   h1: 'Eventos con entradas a la venta en ENTRÁ',
@@ -47,7 +47,7 @@ export const RUTAS: Record<string, MetaRuta> = {
     // «Vender entradas online» es la búsqueda de /vender-entradas; esta página va por
     // «ticketera para eventos» (16/11/2026).
     title: 'Ticketera para eventos: cobrás el 100% del precio | ENTRÁ',
-    description: 'Creá tu evento gratis, vendé entradas online y validalas en la puerta con QR desde el celular. Cobrás el 100% del precio; el costo de servicio lo paga quien compra.',
+    description: 'Creá tu evento gratis, vendé entradas online y validalas con QR desde el celular. Cobrás el 100% del precio y el costo de servicio lo paga quien compra.',
     archivo: 'productores',
     h1: 'Ticketera para eventos: el organizador cobra el 100% del precio',
     resumen: 'Ponés tu entrada al precio que querés y recibís ese precio completo: los costos de servicio y procesamiento los paga quien compra, con el desglose a la vista en el checkout. Crear la cuenta y publicar el evento no tiene costo, y el día del evento las entradas se validan en la puerta desde el celular con un QR único por entrada.',
