@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0a0a0a" />
   <meta name="color-scheme" content="dark" />
   <title>Offline Access Control: When the Signal Drops | ENTRÁ</title>
-  <meta name="description" content="What the ENTRÁ scanner does when the signal drops at the door, its real limit with several check-in points working at once and the backup plan worth bringing anyway." />
+  <meta name="description" content="What the ENTRÁ scanner does when the signal drops at the door, its limit with several check-in points working at once and the backup plan to bring anyway." />
   <link rel="canonical" href="https://www.entratickets.com/en/blog/event-access-control-without-internet" />
   <!-- hreflang:inicio (lo escribe scripts/blog-i18n.mjs, no tocar a mano) -->
   <link rel="alternate" hreflang="es-AR" href="https://www.entratickets.com/blog/control-de-acceso-sin-internet" />
@@ -23,7 +23,7 @@
   <meta property="og:site_name" content="ENTRÁ" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:title" content="Access control without internet: what happens if the signal drops at the door" />
-  <meta property="og:description" content="What the ENTRÁ scanner does when the signal drops at the door, its real limit with several check-in points working at once and the backup plan worth bringing anyway." />
+  <meta property="og:description" content="What the ENTRÁ scanner does when the signal drops at the door, its limit with several check-in points working at once and the backup plan to bring anyway." />
   <meta property="og:url" content="https://www.entratickets.com/en/blog/event-access-control-without-internet" />
   <meta property="og:image" content="https://www.entratickets.com/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -32,7 +32,7 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "Access control without internet: what happens if the signal drops at the door",
-  "description": "What the ENTRÁ scanner does when the signal drops at the door, its real limit with several check-in points working at once and the backup plan worth bringing anyway.",
+  "description": "What the ENTRÁ scanner does when the signal drops at the door, its limit with several check-in points working at once and the backup plan to bring anyway.",
   "inLanguage": "en",
   "datePublished": "2026-10-29",
   "dateModified": "2026-11-06",
@@ -119,6 +119,9 @@
 
       <p class="pais" style="font-size:.95rem;opacity:.9;border-left:3px solid rgba(255,255,255,.25);padding-left:.9rem;">A note before you start: <b>ENTRÁ is an Argentine ticketing platform</b>. It sells tickets for events held in Argentina, priced in Argentine pesos (ARS). What this guide says applies to most events; when it describes how ENTRÁ works, it means in Argentina.</p>
 
+<h2>Can you scan event tickets without an internet connection?</h2>
+<p>Yes. The ENTRÁ scanner keeps validating QR codes offline with the tickets it downloaded when you selected the event, and it syncs the entries when the signal comes back. The limit is that each phone only knows its own scans, so with several check-in points offline the same ticket could get through once at each.</p>
+
 <h2>What the scanner does when the internet drops</h2>
       <p>The ENTRÁ scanner <b>keeps validating offline</b>. It works like this:</p>
       <ul>
@@ -130,7 +133,7 @@
       <p>While there is no network, a <b>yellow banner</b> appears at the top of the scanner warning that there is no connection and that you are still validating with the data already loaded. That way whoever is at the door knows which mode they are working in.</p>
 
       <h2>The limit you need to know: several check-in points at once</h2>
-      <p>This is the important part, and the banner itself says it: while there is no internet, <b>each phone only knows the entries it scanned itself</b>. With a single door nothing changes. But if you have two check-in points working at the same time and both lose signal, the same ticket (for example, a shared screenshot) could get through once at each point, because the two phones cannot talk to each other.</p>
+      <p>As the banner says, while there is no internet, <b>each phone only knows the entries it scanned itself</b>. With a single door nothing changes. But if you have two check-in points working at the same time and both lose signal, the same ticket (for example, a shared screenshot) could get through once at each point, because the two phones cannot talk to each other.</p>
       <p>Preventing that without a network is not possible. What ENTRÁ does is keep the evidence:</p>
       <ul>
         <li>Each phone has a <b>check-in point name</b> that you enter at the top of the scanner ("Puerta 1", "VIP", "Prensa").</li>
