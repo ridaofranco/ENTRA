@@ -197,6 +197,7 @@ Sitio: https://www.entratickets.com
 - [Pausar o cerrar la venta de entradas: cuándo conviene y qué ve el comprador](https://www.entratickets.com/blog/pausar-o-cerrar-la-venta-de-entradas)
 - [Fiesta de cumpleaños con entrada: cómo cobrarla sin quedar mal](https://www.entratickets.com/blog/fiesta-de-cumpleanos-con-entrada-como-cobrarla)
 - [Un comprador pide la devolución: cómo reembolsar una entrada](https://www.entratickets.com/blog/reembolsar-una-entrada-a-un-comprador)
+- [Compré como invitado, sin cuenta: ¿dónde veo mi entrada?](https://www.entratickets.com/blog/compre-como-invitado-donde-veo-mi-entrada)
 - [Cómo facturar la venta de entradas de un evento si sos monotributista](https://www.entratickets.com/blog/facturar-venta-de-entradas-monotributista)
 - [Cortesías e invitaciones: cuántas dar y cómo controlarlas](https://www.entratickets.com/blog/cortesias-invitaciones-evento-cuantas-dar)
 - [Cuánto cobra una ticketera y qué mirar de las comisiones](https://www.entratickets.com/blog/como-elegir-ticketera-comisiones)
@@ -217,6 +218,7 @@ Sitio: https://www.entratickets.com
 ENTRÁ is an Argentine ticketing platform: it sells tickets for events held in Argentina, priced in Argentine pesos. These guides are native versions of notes from the Spanish blog, for readers in English, Portuguese, French and Italian.
 
 ### English (https://www.entratickets.com/en/blog)
+- [I bought as a guest, without an account: where is my ticket?](https://www.entratickets.com/en/blog/guest-checkout-where-is-my-ticket)
 - [A buyer asks for a refund: how to refund a ticket](https://www.entratickets.com/en/blog/refund-a-ticket-to-a-buyer)
 - [Birthday party with tickets: how to charge without it feeling awkward](https://www.entratickets.com/en/blog/birthday-party-tickets-how-to-charge)
 - [Pausing or closing ticket sales: when it makes sense and what buyers see](https://www.entratickets.com/en/blog/pause-or-close-ticket-sales)
@@ -347,6 +349,7 @@ ENTRÁ is an Argentine ticketing platform: it sells tickets for events held in A
 - [You paid and your ticket never reached your email: what to do](https://www.entratickets.com/en/blog/ticket-email-not-received)
 
 ### Português (https://www.entratickets.com/pt/blog)
+- [Comprei como convidado, sem conta: onde vejo meu ingresso?](https://www.entratickets.com/pt/blog/comprei-sem-conta-onde-esta-meu-ingresso)
 - [Comprador pede reembolso: como devolver um ingresso](https://www.entratickets.com/pt/blog/reembolsar-ingresso-ao-comprador)
 - [Festa de aniversário com ingresso: como cobrar sem ficar chato](https://www.entratickets.com/pt/blog/festa-de-aniversario-com-ingresso-como-cobrar)
 - [Pausar ou encerrar a venda de ingressos: quando vale a pena e o que o comprador vê](https://www.entratickets.com/pt/blog/pausar-ou-encerrar-venda-de-ingressos)
@@ -477,6 +480,7 @@ ENTRÁ is an Argentine ticketing platform: it sells tickets for events held in A
 - [Você pagou e o ingresso não chegou no e-mail: o que fazer](https://www.entratickets.com/pt/blog/ingresso-nao-chegou-no-email)
 
 ### Français (https://www.entratickets.com/fr/blog)
+- [J’ai acheté en invité, sans compte : où trouver mon billet ?](https://www.entratickets.com/fr/blog/achat-sans-compte-ou-trouver-mon-billet)
 - [Un acheteur demande un remboursement : comment rembourser un billet](https://www.entratickets.com/fr/blog/rembourser-un-billet-a-un-acheteur)
 - [Fête d’anniversaire avec entrée payante : comment s’y prendre sans gêne](https://www.entratickets.com/fr/blog/fete-anniversaire-entree-payante)
 - [Suspendre ou fermer la vente de billets : quand le faire et ce que voit l’acheteur](https://www.entratickets.com/fr/blog/suspendre-ou-fermer-vente-de-billets)
@@ -593,7 +597,7 @@ ENTRÁ is an Argentine ticketing platform: it sells tickets for events held in A
 - [Vendre des billets sur place : prévente ou entrée, et comment s’organiser](https://www.entratickets.com/fr/blog/vendre-billets-sur-place-ou-prevente)
 - [Visite guidée avec places par créneau : comment vendre les départs](https://www.entratickets.com/fr/blog/visite-guidee-places-par-creneau)
 - [Votre fichier d’acheteurs : vous en servir pour vendre la prochaine date](https://www.entratickets.com/fr/blog/fichier-acheteurs-prochaine-date)
-- [Ce qu’il faut pour organiser votre premier événement : la vraie checklist](https://www.entratickets.com/fr/blog/organiser-premier-evenement-checklist)
+- [Ce qu’il faut pour organiser votre premier événement : la checklist](https://www.entratickets.com/fr/blog/organiser-premier-evenement-checklist)
 - [Comment fonctionne le contrôle d’accès le jour de l’événement](https://www.entratickets.com/fr/blog/controle-acces-jour-evenement)
 - [Comment promouvoir votre événement et mesurer d’où viennent les ventes](https://www.entratickets.com/fr/blog/promouvoir-evenement-mesurer-ventes)
 - [Qu’est-ce que le QR code de votre billet et à quoi sert-il](https://www.entratickets.com/fr/blog/a-quoi-sert-qr-code-billet)
@@ -607,6 +611,7 @@ ENTRÁ is an Argentine ticketing platform: it sells tickets for events held in A
 - [Vous avez payé et le billet n’est pas arrivé par e-mail : que faire](https://www.entratickets.com/fr/blog/billet-pas-recu-par-email)
 
 ### Italiano (https://www.entratickets.com/it/blog)
+- [Ho comprato come ospite, senza account: dove trovo il biglietto?](https://www.entratickets.com/it/blog/acquisto-senza-account-dove-trovo-il-biglietto)
 - [Un acquirente chiede il rimborso: come rimborsare un biglietto](https://www.entratickets.com/it/blog/rimborsare-un-biglietto-a-un-acquirente)
 - [Festa di compleanno con biglietto: come farla pagare senza imbarazzo](https://www.entratickets.com/it/blog/festa-di-compleanno-con-biglietto)
 - [Sospendere o chiudere la vendita dei biglietti: quando conviene e cosa vede chi compra](https://www.entratickets.com/it/blog/sospendere-o-chiudere-vendita-biglietti)
@@ -726,7 +731,7 @@ ENTRÁ is an Argentine ticketing platform: it sells tickets for events held in A
 - [Come funziona il controllo accessi il giorno dell’evento](https://www.entratickets.com/it/blog/controllo-accessi-giorno-evento)
 - [Come promuovere il tuo evento e misurare da dove arrivano le vendite](https://www.entratickets.com/it/blog/promuovere-evento-misurare-vendite)
 - [Cos’è e a cosa serve il QR del tuo biglietto](https://www.entratickets.com/it/blog/a-cosa-serve-qr-biglietto)
-- [Cosa serve per organizzare il tuo primo evento: la checklist vera](https://www.entratickets.com/it/blog/organizzare-primo-evento-checklist)
+- [Cosa serve per organizzare il tuo primo evento: la checklist](https://www.entratickets.com/it/blog/organizzare-primo-evento-checklist)
 - [Ho dimenticato il telefono o si è spento: posso entrare lo stesso?](https://www.entratickets.com/it/blog/telefono-dimenticato-entrare-evento)
 - [Come comprare biglietti senza farsi truffare](https://www.entratickets.com/it/blog/comprare-biglietti-online-senza-truffe)
 - [Come evitare biglietti falsi e duplicati all’ingresso](https://www.entratickets.com/it/blog/evitare-biglietti-falsi-duplicati-ingresso)
