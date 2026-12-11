@@ -31,6 +31,7 @@ export const PORTADA = {
     'Vos ponés el precio de cada entrada y cobrás el 100% de ese precio.',
     'Quien compra paga el cargo de servicio y el procesamiento del pago. Lo ve desglosado en el checkout antes de pagar.',
     'El pago lo procesa Mercado Pago. Conectás tu cuenta desde el panel y cada venta entra directo a tu Mercado Pago.',
+    'Quien compra no necesita cuenta ni aplicación: la entrada le llega por mail con su QR y la muestra desde el celular en la puerta.',
     'Cuándo tenés la plata disponible depende del medio de cobro. En Argentina es Mercado Pago, y se libera en los plazos de Mercado Pago según tu cuenta.',
     'En los eventos gratuitos la reserva no tiene ningún cargo.',
   ],
