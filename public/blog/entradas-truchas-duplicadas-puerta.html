@@ -47,9 +47,9 @@
     "@type": "FAQPage",
     "mainEntity": [
       { "@type": "Question", "name": "¿Cómo se evita que entren con una captura de pantalla de una entrada ajena?", "acceptedAnswer": { "@type": "Answer", "text": "Con un QR de un solo uso validado contra una base central. La captura contiene el mismo código que el original, así que el primero que llega entra y el segundo escaneo lo rechaza. En ENTRÁ el escáner devuelve DENEGADO · YA UTILIZADO junto con hace cuánto ingresó ese código, que es el dato que necesita el personal de puerta para resolver la situación sin discutir." } },
-      { "@type": "Question", "name": "¿Sirve de algo imprimir la entrada o mostrarla desde el celular?", "acceptedAnswer": { "@type": "Answer", "text": "Es indistinto: lo que se valida es el código, no el soporte. Un PDF impreso y la pantalla del celular tienen el mismo código y el mismo comportamiento. Lo que define la seguridad es que el código sea único, de un solo uso y se valide contra una base compartida por todas las puertas." } },
-      { "@type": "Question", "name": "¿Qué pasa si se cae internet en la puerta?", "acceptedAnswer": { "@type": "Answer", "text": "En ENTRÁ el control de acceso sigue funcionando sin conexión: el escáner marca el ticket como usado en su caché local al instante, así que el próximo escaneo del mismo QR lo ve usado incluso offline, y la sincronización con el servidor ocurre sola al reconectar. De todos modos, un evento serio lleva conectividad de respaldo: la contingencia es un plan, no una función." } },
-      { "@type": "Question", "name": "¿Cómo funciona el control en eventos de varios días?", "acceptedAnswer": { "@type": "Answer", "text": "La entrada se valida por jornada: el sistema chequea que el día sea uno de los habilitados para ese ticket y que la persona no haya ingresado ya ese día. Si el día no corresponde, se rechaza; si ya ingresó hoy, se rechaza como duplicado. La entrada no se quema de una: sirve en cada día habilitado." } }
+      { "@type": "Question", "name": "¿Sirve de algo imprimir la entrada o mostrarla desde el celular?", "acceptedAnswer": { "@type": "Answer", "text": "Da lo mismo, porque lo que se valida es el código. Un PDF impreso y la pantalla del celular tienen el mismo código, y lo que protege la entrada es que ese código sea único, valga una sola vez y se valide contra la base del evento." } },
+      { "@type": "Question", "name": "¿Qué pasa si se cae internet en la puerta?", "acceptedAnswer": { "@type": "Answer", "text": "En ENTRÁ el control de acceso sigue funcionando sin conexión: el escáner marca el ticket como usado en su caché local al instante, así que si el mismo QR vuelve a pasar por ese celular lo rechaza aunque no haya conexión, y la sincronización con el servidor se hace sola al reconectar. Como sin conexión cada celular solo conoce lo que escaneó él, conviene llevar conectividad de respaldo." } },
+      { "@type": "Question", "name": "¿Cómo funciona el control en eventos de varios días?", "acceptedAnswer": { "@type": "Answer", "text": "La entrada se valida por jornada: el sistema chequea que el día sea uno de los habilitados para ese ticket y que la persona no haya ingresado ya ese día. Si el día no corresponde o si ya ingresó ese día, el escáner la rechaza. Al día siguiente, si está habilitado, vuelve a entrar." } }
     ]
   }
   </script>
@@ -73,59 +73,49 @@
       <p class="meta">Por SOMOS DER · 29 de julio de 2026 · 6 min de lectura</p>
       <p class="origen">Del blog de ENTRÁ, la <a href="/">ticketera</a> de SOMOS DER para <a href="/vender-entradas">vender entradas online</a>.</p>
 
-      <p class="lead">Cuando un productor dice "quiero evitar entradas truchas", casi nunca está hablando de falsificación sofisticada. El fraude real en la puerta es mucho más aburrido y mucho más frecuente: <b>la misma entrada, usada dos veces</b>.</p>
+      <h2>¿Cómo se evitan las entradas truchas y duplicadas en la puerta?</h2>
+      <p class="lead">Con un QR único por entrada que vale una sola vez y un escáner que valida cada código contra la base del evento. En ENTRÁ, si el mismo código vuelve a pasar, la pantalla se pone roja con «Denegado · Ya utilizado» y muestra hace cuánto entró la primera vez.</p>
 
-      <p>Alguien manda la captura del QR por WhatsApp para que entre un amigo. Alguien vende por fuera una entrada que ya usó. Alguien reenvía el mail de compra a tres personas. En los tres casos el código es legítimo y lo que falla es el control en la puerta.</p>
+      <p>En la puerta se ven pocas entradas falsificadas. Lo que más aparece es <b>la misma entrada usada dos veces</b>: alguien manda la captura del QR por WhatsApp para que entre un amigo, vende por fuera una entrada que ya usó o reenvía el mail de compra a varias personas. En todos esos casos el código es real, y lo que lo frena es el control de la puerta.</p>
 
-      <h2>Lo que falla es el control</h2>
-      <p>Un ticket impreso en una imprenta de primera se puede fotocopiar. Un QR se puede capturar. Ningún soporte es seguro por sí mismo. <b>Lo único que hace segura a una entrada es que su código sea único, de un solo uso y se valide contra una base que comparten todas las puertas.</b></p>
-      <p>Ahí está la diferencia con la lista en papel: la lista no impide que la misma entrada se use dos veces, no deja registro de a qué hora entró cada uno, y con volumen genera cola.</p>
+      <h2>Cómo se valida el código</h2>
+      <p>Una entrada impresa se puede fotocopiar y un QR se puede capturar, así que la seguridad depende de que <b>el código sea único, valga una sola vez y se valide contra la base del evento</b> desde cada puerta.</p>
+      <p>Con una lista en papel nada impide que la misma entrada se use dos veces, no queda registro de a qué hora entró cada uno y, cuando viene mucha gente junta, se arma cola.</p>
 
-      <h2>Qué tiene que rechazar el escáner (y cómo)</h2>
-      <p>Un control de acceso serio no dice solamente "sí" o "no". Tiene que distinguir <b>por qué</b> rechaza, porque cada caso se resuelve distinto en la puerta. En ENTRÁ el escáner distingue estos casos:</p>
+      <h2>Los motivos de rechazo del escáner</h2>
+      <p>Cuando rechaza una entrada, el escáner de ENTRÁ dice <b>por qué</b>, porque cada caso se resuelve distinto en la puerta:</p>
       <ul>
-        <li><b>Ticket de otro evento.</b> El QR es válido, pero no acá. Pasa más de lo que parece cuando un productor hace varias fechas.</li>
-        <li><b>Ticket cancelado o devuelto.</b> La entrada existió, pero ya no es válida.</li>
-        <li><b>Ya utilizado.</b> El caso más común. El sistema devuelve <code>DENEGADO · YA UTILIZADO</code> <b>y hace cuánto ingresó</b> ese código.</li>
-        <li><b>No válido hoy</b> (en eventos de varios días). El ticket está bien, pero esa jornada no está habilitada.</li>
-        <li><b>Ya ingresó hoy</b> (multi-día). La entrada sirve en cada día habilitado, pero una sola vez por día: no se quema de una.</li>
+        <li><b>Ticket de otro evento.</b> El QR es de otra fecha o de otro evento. Pasa seguido cuando un productor hace varias fechas.</li>
+        <li><b>Ticket cancelado o devuelto.</b> La entrada se anuló, por ejemplo por una devolución.</li>
+        <li><b>Ya utilizado.</b> Es el caso más común. El sistema devuelve <code>DENEGADO · YA UTILIZADO</code> <b>y hace cuánto ingresó</b> ese código.</li>
+        <li><b>No válido hoy</b> (en eventos de varios días). La entrada no habilita ese día.</li>
+        <li><b>Ya ingresó hoy</b> (multi-día). La entrada sirve una vez en cada día habilitado, y ese día ya entró.</li>
       </ul>
-      <p>Ese "ingresó hace 8 minutos" parece un detalle y es el dato más útil de todos: le da al personal de puerta algo concreto que decir, y convierte una discusión en un hecho.</p>
+      <p>La hora del ingreso anterior («Ingresó hace 8 minutos», por ejemplo) le da al personal de puerta algo concreto para explicarle a la persona qué pasó con su entrada.</p>
 
       <h2>Cada intento queda registrado</h2>
-      <p>Todo escaneo, autorizado o denegado, queda en el historial de ingresos del evento: qué código, qué tipo de entrada, a qué hora y con qué resultado. Sirve para tres cosas:</p>
+      <p>Cada ingreso autorizado y cada intento de volver a entrar con un QR ya usado quedan en el historial de ingresos del evento, con el nombre, el tipo de entrada y la hora. Con ese historial podés:</p>
       <ol>
-        <li><b>Resolver en el momento</b>: ver por dónde y cuándo entró el código que ahora aparece duplicado.</li>
-        <li><b>Tener evidencia</b> si alguien reclama después.</li>
-        <li><b>Detectar patrones</b>: si aparecen muchos duplicados del mismo tipo de entrada o de la misma venta, hay algo para revisar.</li>
+        <li><b>Resolver en el momento</b>, viendo cuándo entró el código que ahora aparece duplicado.</li>
+        <li><b>Tener el registro</b> por si alguien reclama después.</li>
+        <li><b>Ver si se repite algo</b>: si aparecen muchos duplicados del mismo tipo de entrada o de la misma venta, hay algo para revisar.</li>
       </ol>
 
-      <h2>Que se caiga internet no puede voltear la puerta</h2>
-      <p>Es la pregunta que separa a un control serio del resto. En ENTRÁ el escáner <b>marca el ticket como usado en su caché local al instante</b>, así que el próximo escaneo del mismo QR lo ve usado incluso sin conexión, y la sincronización con el servidor se hace sola al reconectar.</p>
-      <p>Dicho eso: la contingencia es un plan, no una función. Un evento con miles de personas satura la red móvil. Conviene igual llevar conectividad de respaldo y probarla antes de que abra la puerta, no cuando ya hay cola.</p>
+      <h2>Si se cae internet</h2>
+      <p>En ENTRÁ el escáner <b>marca el ticket como usado en su caché local al instante</b>, así que si el mismo QR vuelve a pasar por ese celular lo rechaza aunque no haya conexión, y la sincronización con el servidor se hace sola al reconectar.</p>
+      <p>Sin conexión, cada celular solo conoce lo que escaneó él. En un evento con miles de personas la red móvil se satura, así que conviene llevar conectividad de respaldo y probarla antes de abrir la puerta.</p>
 
-      <h2>Dale a tu público un camino legítimo</h2>
-      <p>Buena parte de las capturas que circulan las manda gente que no puede ir y quiere pasarle la entrada a alguien, sin mala fe. Si no le das una forma de hacerlo, la va a hacer igual, mal.</p>
-      <p>Por eso importa habilitar la <b>transferencia oficial</b>: al transferir, el código anterior se invalida y se genera un QR nuevo para quien la recibe. La captura vieja deja de servir sola. Es la manera de bajar el fraude sin pelearte con tu público.</p>
+      <h2>La transferencia oficial</h2>
+      <p>Buena parte de las capturas que circulan las manda gente que no puede ir y quiere pasarle la entrada a alguien, sin mala fe. Si no tiene una forma oficial de hacerlo, manda la captura igual.</p>
+      <p>Por eso importa habilitar la <b>transferencia oficial</b>: al transferir, el código anterior se invalida y se genera un QR nuevo para quien la recibe. Desde ese momento la captura vieja ya no entra.</p>
 
-      <h2>La tecnología es la mitad: el protocolo es la otra</h2>
-      <p>El sistema te dice que el QR está duplicado. Lo que pasa después lo define tu operación, y conviene tenerlo escrito <b>antes</b> del evento:</p>
+      <h2>Qué hacer en la puerta con un duplicado</h2>
+      <p>El escáner te dice que el QR está duplicado, y lo que se hace después conviene dejarlo escrito <b>antes</b> del evento:</p>
       <ul>
-        <li><b>Quién decide.</b> Que el personal de puerta no tenga que improvisar ni buscar a alguien.</li>
-        <li><b>Dónde se resuelve.</b> Un punto al costado, fuera de la fila. Un rechazo discutido en la puerta frena a todos los que vienen atrás.</li>
-        <li><b>Qué se le dice a la persona.</b> Con el dato del historial: a qué hora ingresó ese código y por qué puerta.</li>
-        <li><b>Qué se hace con el caso.</b> A quién se escala, qué se registra.</li>
-      </ul>
-
-      <h2>Checklist rápido</h2>
-      <ul>
-        <li>Un código <b>único por entrada</b>, de un solo uso.</li>
-        <li>Validación contra una <b>base compartida</b> por todas las puertas.</li>
-        <li>Rechazos que distinguen el motivo, con <b>hora del ingreso previo</b>.</li>
-        <li><b>Historial</b> de todos los intentos, autorizados y denegados.</li>
-        <li>Funcionamiento <b>sin conexión</b> y conectividad de respaldo probada.</li>
-        <li><b>Transferencia oficial</b> habilitada.</li>
-        <li><b>Protocolo de puerta</b> escrito y conocido por el equipo.</li>
+        <li><b>Quién decide.</b> Una persona definida de antemano, para que el personal de puerta no tenga que improvisar.</li>
+        <li><b>Dónde se resuelve.</b> En un lugar al costado, fuera de la fila, porque discutir en la puerta frena a todos los que vienen atrás.</li>
+        <li><b>Qué se le dice a la persona.</b> Se le muestra el dato del historial, a qué hora ingresó ese código.</li>
+        <li><b>Qué se hace con el caso.</b> A quién se le pasa y qué se anota.</li>
       </ul>
 
       <h2>Preguntas frecuentes</h2>
@@ -135,15 +125,15 @@
       </details>
       <details>
         <summary>¿Sirve de algo imprimir la entrada o mostrarla desde el celular?</summary>
-        <p>Es indistinto: lo que se valida es el código, no el soporte. Un PDF impreso y la pantalla del celular tienen el mismo código y el mismo comportamiento. Lo que define la seguridad es que el código sea único, de un solo uso y se valide contra una base compartida por todas las puertas.</p>
+        <p>Da lo mismo, porque lo que se valida es el código. Un PDF impreso y la pantalla del celular tienen el mismo código, y lo que protege la entrada es que ese código sea único, valga una sola vez y se valide contra la base del evento.</p>
       </details>
       <details>
         <summary>¿Qué pasa si se cae internet en la puerta?</summary>
-        <p>En ENTRÁ el control de acceso sigue funcionando sin conexión: el escáner marca el ticket como usado en su caché local al instante, así que el próximo escaneo del mismo QR lo ve usado incluso offline, y la sincronización con el servidor ocurre sola al reconectar. De todos modos, un evento serio lleva conectividad de respaldo: la contingencia es un plan, no una función.</p>
+        <p>En ENTRÁ el control de acceso sigue funcionando sin conexión: el escáner marca el ticket como usado en su caché local al instante, así que si el mismo QR vuelve a pasar por ese celular lo rechaza aunque no haya conexión, y la sincronización con el servidor se hace sola al reconectar. Como sin conexión cada celular solo conoce lo que escaneó él, conviene llevar conectividad de respaldo.</p>
       </details>
       <details>
         <summary>¿Cómo funciona el control en eventos de varios días?</summary>
-        <p>La entrada se valida por jornada: el sistema chequea que el día sea uno de los habilitados para ese ticket y que la persona no haya ingresado ya ese día. Si el día no corresponde, se rechaza; si ya ingresó hoy, se rechaza como duplicado. La entrada no se quema de una: sirve en cada día habilitado.</p>
+        <p>La entrada se valida por jornada: el sistema chequea que el día sea uno de los habilitados para ese ticket y que la persona no haya ingresado ya ese día. Si el día no corresponde o si ya ingresó ese día, el escáner la rechaza. Al día siguiente, si está habilitado, vuelve a entrar.</p>
       </details>
 
       <div class="cta">
