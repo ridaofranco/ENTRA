@@ -165,9 +165,9 @@ const es = {
     // Línea chica arriba del título, dentro del h1: dice qué es ENTRÁ con las palabras
     // con las que se busca (ticketera, vender entradas online).
     kicker: 'Ticketera para comprar y vender entradas online',
-    tituloA: 'Acceso a',
-    tituloB: 'experiencias',
-    tituloC: 'en vivo.',
+    tituloA: 'Entradas para',
+    tituloB: 'fiestas, shows',
+    tituloC: 'y eventos en vivo.',
     enCartelera: 'En Cartelera',
     loQueViene: 'Lo que viene.',
     abierto: 'ABIERTO',
@@ -479,9 +479,9 @@ const en: typeof es = {
   },
   home: {
     kicker: 'Online ticketing to buy and sell event tickets',
-    tituloA: 'Access to',
-    tituloB: 'live',
-    tituloC: 'experiences.',
+    tituloA: 'Tickets for',
+    tituloB: 'parties, shows',
+    tituloC: 'and live events.',
     enCartelera: 'On Sale',
     loQueViene: 'Coming up.',
     abierto: 'ON SALE',

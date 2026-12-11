@@ -50,7 +50,7 @@ export default function Demo() {
               Demo · ENTRÁ
             </span>
             <h1 className="text-5xl sm:text-6xl md:text-7xl font-heading font-black tracking-tighter uppercase leading-[0.95]">
-              La ticketera que<br /><span className="orange-text-gradient">controlás vos.</span>
+              Así funciona<br /><span className="orange-text-gradient">ENTRÁ.</span>
             </h1>
             <p className="text-lg text-muted-foreground font-sans max-w-2xl mx-auto leading-relaxed mt-8">
               Con ENTRÁ vendés o reservás entradas para eventos de uno o varios días, pagos o gratuitos, y las validás en la puerta desde el celular. Abajo podés probarlo con un evento de ejemplo.

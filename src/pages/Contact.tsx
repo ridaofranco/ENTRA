@@ -68,7 +68,7 @@ export default function Contact() {
         <div className="space-y-12">
           <div>
             <h1 className="text-5xl md:text-7xl font-heading font-black tracking-tighter uppercase mb-6">
-              Hablemos de tu <span className="orange-text-gradient">Próximo Evento</span>
+              <span className="orange-text-gradient">Contacto</span>
             </h1>
             <p className="text-xl text-muted-foreground leading-relaxed">
               Escribinos por este formulario o al mail de abajo y te contesta alguien del equipo. Si tu consulta es por una entrada que compraste, en Ayuda están las respuestas a lo que más nos preguntan.
