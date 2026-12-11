@@ -708,7 +708,7 @@ export default function EventDetail() {
                       <ChevronRight className="ml-2 w-6 h-6" />
                     </Button>
                   </Link>
-                  <p className="text-[10px] text-center text-muted-foreground uppercase tracking-widest font-bold">
+                  <p className="text-xs text-center text-muted-foreground leading-relaxed font-sans">
                     {isFree ? t.evento.notaReserva : t.evento.notaCompra}
                   </p>
                 </div>
