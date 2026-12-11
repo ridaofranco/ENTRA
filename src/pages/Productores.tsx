@@ -65,7 +65,7 @@ export default function Productores() {
             </h1>
 
             <p className="text-lg md:text-xl text-muted-foreground font-sans max-w-xl leading-relaxed mt-8">
-              Cargás tu evento sin costo, vendés las entradas con un link y cobrás el 100% del precio que ponés, porque el cargo de servicio lo paga quien compra. El día del evento validás cada QR desde el celular y la base de compradores te la podés descargar.
+              Cargás tu evento sin costo y vendés las entradas con un link. Quien compra recibe la entrada por mail y no tiene que bajar ninguna aplicación. El día del evento validás cada QR desde el celular y la base de compradores te la podés descargar.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-3 mt-8">
@@ -164,11 +164,11 @@ export default function Productores() {
             },
             {
               title: "Las entradas",
-              desc: "Cada entrada tiene su propio QR. Si el comprador la transfiere, el QR viejo deja de servir, así que una captura reenviada no entra dos veces."
+              desc: "La entrada le llega al comprador por mail, con su QR y un PDF, y en la puerta la muestra desde el celular sin bajar ninguna aplicación. Si la transfiere, el QR viejo deja de servir, así que una captura reenviada no entra dos veces."
             },
             {
               title: "El cobro",
-              desc: "Cobrás el 100% del precio que ponés a cada entrada. Los costos de servicio y de procesamiento los paga el comprador y los ve antes de pagar."
+              desc: "Si conectás tu cuenta de Mercado Pago desde el panel, la plata de cada venta entra directo ahí en el momento y no pasa por ENTRÁ. Los costos de servicio y de procesamiento los paga el comprador y los ve antes de pagar."
             },
             {
               title: "Tus compradores",
@@ -222,7 +222,7 @@ export default function Productores() {
             {[
               "Creás tu cuenta y activás el panel de productor.",
               "Cargás tu evento.",
-              "Compartís el link del evento y tu público compra sin crearse una cuenta.",
+              "Compartís el link del evento. Tu público compra sin crearse una cuenta y recibe la entrada por mail.",
               "El día del evento escaneás los QR en la puerta desde el celular."
             ].map((step, idx) => (
               <motion.div
@@ -253,7 +253,7 @@ export default function Productores() {
             Cómo se cobra
           </h2>
           <p className="text-muted-foreground font-sans text-sm leading-relaxed mt-6">
-            El precio que ponés a cada entrada es el que cobrás. El cargo por servicio y el procesamiento del pago los paga el comprador, que los ve desglosados antes de pagar.
+            El precio que ponés a cada entrada es el que cobrás. Con tu Mercado Pago conectado, cada venta entra directo a tu cuenta en el momento del pago y queda disponible en los plazos de tu Mercado Pago. El cargo por servicio y el procesamiento del pago los paga el comprador, que los ve desglosados antes de pagar.
           </p>
         </div>
 
