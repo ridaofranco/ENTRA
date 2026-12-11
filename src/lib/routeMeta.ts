@@ -44,12 +44,12 @@ export const RUTAS: Record<string, MetaRuta> = {
   '/eventos': EVENTOS,
   '/comprar': EVENTOS,
   '/productores': {
-    // «Vender entradas online» es la búsqueda de /vender-entradas; esta página va por
-    // «ticketera para eventos» (16/11/2026).
-    title: 'Ticketera para eventos: cobrás el 100% del precio | ENTRÁ',
+    // Mapa de búsquedas (11/12/2026): «ticketera» y «vender entradas online» son de la portada,
+    // que es la que muestra Google; esta página va por «plataforma para vender entradas».
+    title: 'Plataforma para vender entradas de tu evento | ENTRÁ',
     description: 'Creá tu evento gratis, vendé entradas online y validalas con QR desde el celular. Cobrás el 100% del precio y el costo de servicio lo paga quien compra.',
     archivo: 'productores',
-    h1: 'Ticketera para eventos: el organizador cobra el 100% del precio',
+    h1: 'Plataforma para vender entradas: el organizador cobra el 100% del precio',
     resumen: 'Ponés tu entrada al precio que querés y recibís ese precio completo: los costos de servicio y procesamiento los paga quien compra, con el desglose a la vista en el checkout. Crear la cuenta y publicar el evento no tiene costo, y el día del evento las entradas se validan en la puerta desde el celular con un QR único por entrada.',
   },
   '/ayuda': {
