@@ -22,7 +22,8 @@ const faqs: { q: string; a: string; nota?: { href: string; texto: string } }[] =
   },
   {
     q: 'Compré como invitado, sin crear cuenta. ¿Dónde veo mi entrada?',
-    a: 'Entrá con el MISMO mail que pusiste al comprar. En ENTRÁ las entradas se buscan por correo electrónico, no por cuenta: creás la cuenta (o iniciás sesión) con ese mail exacto y tus entradas aparecen solas en "Mis Tickets", con el QR para mostrar en la puerta y el botón para descargarlas. No hay trámite ni hay que esperar a que alguien te las asigne.'
+    a: 'Entrá con el MISMO mail que pusiste al comprar. En ENTRÁ las entradas se buscan por correo electrónico, no por cuenta: creás la cuenta (o iniciás sesión) con ese mail exacto, tocás el enlace del mensaje que te llega para verificar la dirección (con Google no hace falta) y tus entradas aparecen solas en "Mis Tickets", con el QR para mostrar en la puerta y el botón para descargarlas. No hay trámite ni hay que esperar a que alguien te las asigne.',
+    nota: { href: '/blog/compre-como-invitado-donde-veo-mi-entrada', texto: 'Compré como invitado: dónde veo mi entrada' }
   },
   {
     q: '¿Puedo transferir mi entrada a otra persona?',
