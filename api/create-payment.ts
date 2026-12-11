@@ -21,6 +21,7 @@ import { getAdminDb } from './_lib/firebaseAdmin.js';
 import { frenado } from './_rate-limit.js';
 import { resolverDias, gruposDeEmision } from './_dias.js';
 import { refPrivado, privadoActualizado } from './_evento-privado.js';
+import { buscarRrpp } from './_rrpp.js';
 
 // Comisión de ENTRÁ, de respaldo. El valor REAL lo pone Franco desde el panel y
 // vive en Firestore (`platform_config/settings.commissionPercent`). Este número
@@ -203,7 +204,7 @@ export default async function handler(req: any, res: any) {
   if (frenado(req, res, 'create-payment', 8)) return;
 
   try {
-    const { eventId, items, buyer, buyerId, discountCode, origen, selectedDayKeys, customAnswers } = req.body || {};
+    const { eventId, items, buyer, buyerId, discountCode, origen, rrpp, selectedDayKeys, customAnswers } = req.body || {};
 
     if (!eventId || !Array.isArray(items) || items.length === 0 || !buyer?.email || !buyer?.name || !buyer?.dni) {
       return res.status(400).json({ error: 'Faltan datos de la compra (evento, entradas o comprador).' });
@@ -360,6 +361,10 @@ export default async function handler(req: any, res: any) {
       }
     }
 
+    // Relacionista que trajo la venta, si vino por su link. Va antes de crear
+    // la orden para que quede en la misma escritura que el origen.
+    const rrppVenta = await buscarRrpp(db, String(eventId), rrpp);
+
     // --- 5) crear la ORDEN en estado pending (aún sin ticket ni descuento de stock) ---
     const orderRef = await db.collection('orders').add({
       buyerId: buyerId || 'guest',
@@ -394,6 +399,9 @@ export default async function handler(req: any, res: any) {
       // de que el pago se confirme: si esperáramos al webhook, MercadoPago sería
       // el último referrer y perderíamos justo lo que queremos medir.
       origen: saneaOrigen(origen),
+      // Copia del nombre al momento de la venta: si después se borra el link,
+      // la orden sigue diciendo de quién fue.
+      rrpp: rrppVenta,
       customAnswers: respuestas,
       createdAt: Timestamp.now(),
     });
@@ -462,6 +470,7 @@ export default async function handler(req: any, res: any) {
       buyerZip: codigoPostal(buyer.zip)?.zip_code || '',
                   buyerDni: buyer.dni,
                   ...(respuestas.length > 0 ? { customAnswers: respuestas } : {}),
+                  ...(rrppVenta ? { rrppCode: rrppVenta.code } : {}),
                   ticketType: it.type,
                   price: 0,
                   status: 'valid',

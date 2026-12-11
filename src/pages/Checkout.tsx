@@ -13,6 +13,7 @@ import { comisionGlobal, comisionDeEvento, calcularTotales, COMISION_POR_DEFECTO
 import { useAuth } from '@/src/context/AuthContext';
 import { useLang, textos, dateLocale } from '@/src/lib/i18n';
 import { leerOrigen } from '@/src/lib/attribution';
+import { leerRrpp } from '@/src/lib/rrpp';
 
 interface SelectedTicket {
   type: string;
@@ -363,6 +364,9 @@ export default function Checkout() {
           // pegada a la orden, en la misma escritura, o se pierde justo en las
           // compras que importan.
           origen: leerOrigen(),
+          // Código del relacionista si la persona entró por su link (?rp=). No
+          // cambia el precio: el servidor solo lo anota en la orden y en las entradas.
+          rrpp: leerRrpp(event.id),
         }),
       });
       const payData = await payResp.json().catch(() => null);

@@ -180,6 +180,8 @@ export async function emitirOrdenPagada(
             ...(Array.isArray(orderData.customAnswers) && orderData.customAnswers.length > 0
               ? { customAnswers: orderData.customAnswers }
               : {}),
+            // Relacionista que trajo la venta (lo anotó create-payment en la orden).
+            ...(orderData.rrpp?.code ? { rrppCode: String(orderData.rrpp.code) } : {}),
             ticketType: it.type,
             price: it.unitPrice,
             status: 'valid',

@@ -5,7 +5,7 @@ import {
   ArrowLeft, BarChart3, Calendar, Clock, DollarSign, Download,
   Edit, Gift, Loader2, MapPin, Minus, Plus, Save, Search, Send, Ticket,
   Trash, Users, Eye, Copy, Check, RotateCcw, AlertTriangle, Tag, Percent, Sparkles, Mail, Scan,
-  Upload, Image as ImageIcon, Link as LinkIcon, Trash2
+  Upload, Image as ImageIcon, Link as LinkIcon, Trash2, Megaphone
 } from 'lucide-react';
 import { 
   doc, 
@@ -32,6 +32,7 @@ import { uploadEventImage } from '@/src/lib/imageUpload';
 import { EVENT_CATEGORIES } from '@/src/lib/categories';
 import { eventPath } from '@/src/lib/slug';
 import { conPrivado, escucharPrivado, COLECCION_PRIVADA, type EventoPrivado } from '@/src/lib/eventoPrivado';
+import { normalizarCodigo, sugerirCodigo, linkRrpp, resumenRrpp, type RrppLink } from '@/src/lib/rrpp';
 
 interface TicketType {
   type: string;
@@ -76,6 +77,8 @@ interface OrderData {
   // De qué link vino el comprador. Lo escribe /api/create-payment al crear la
   // orden. Es opcional: las órdenes anteriores a esto no lo tienen.
   origen?: { source?: string; medium?: string; campaign?: string; referrer?: string };
+  // Relacionista que trajo la venta, si el comprador entró por su link (?rp=).
+  rrpp?: { id?: string; code?: string; name?: string } | null;
 }
 
 interface CourtesyData {
@@ -163,10 +166,14 @@ export default function EventDashboard() {
   const [orders, setOrders] = useState<OrderData[]>([]);
   const [tickets, setTickets] = useState<any[]>([]);
   const [discountCodes, setDiscountCodes] = useState<any[]>([]);
+  const [rrppLinks, setRrppLinks] = useState<RrppLink[]>([]);
+  // null = todavía no se sabe; false = Firestore no dejó leer (la regla de
+  // rrpp_links no está publicada): el panel lo dice en vez de quedar vacío.
+  const [rrppLectura, setRrppLectura] = useState<boolean | null>(null);
   const [emailLogs, setEmailLogs] = useState<any[]>([]);
   const [checkins, setCheckins] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
-  const [activeTab, setActiveTab] = useState<'resumen' | 'tickets' | 'cortesias' | 'ventas' | 'asistentes' | 'descuentos' | 'envios'>('resumen');
+  const [activeTab, setActiveTab] = useState<'resumen' | 'tickets' | 'cortesias' | 'ventas' | 'asistentes' | 'descuentos' | 'rrpp' | 'envios'>('resumen');
   const [isSaving, setIsSaving] = useState(false);
   const [showSavedFeedback, setShowSavedFeedback] = useState(false);
   const [isEditingEvent, setIsEditingEvent] = useState(false);
@@ -196,6 +203,12 @@ export default function EventDashboard() {
   });
   const [creatingDiscount, setCreatingDiscount] = useState(false);
   const [discountFormError, setDiscountFormError] = useState<string | null>(null);
+
+  // Links de RRPP: nombre del relacionista y código corto del link.
+  const [rrppForm, setRrppForm] = useState({ name: '', code: '' });
+  const [creatingRrpp, setCreatingRrpp] = useState(false);
+  const [rrppFormError, setRrppFormError] = useState<string | null>(null);
+  const [rrppCopiado, setRrppCopiado] = useState<string | null>(null);
 
   // Filters for attendees
   const [attendeeSearch, setAttendeeSearch] = useState('');
@@ -428,6 +441,18 @@ export default function EventDashboard() {
       setDiscountCodes(discountsList);
     });
 
+    // 4b. Links de RRPP del evento (ver src/lib/rrpp.ts)
+    const qRrpp = query(collection(db, 'rrpp_links'), where('eventId', '==', id));
+    const unsubRrpp = onSnapshot(qRrpp, (snap) => {
+      const lista = snap.docs.map(d => ({ id: d.id, ...d.data() } as RrppLink));
+      lista.sort((a: any, b: any) => (a.createdAt?.seconds || 0) - (b.createdAt?.seconds || 0));
+      setRrppLinks(lista);
+      setRrppLectura(true);
+    }, (err) => {
+      console.error('[EventDashboard] No se pudieron leer rrpp_links:', err);
+      setRrppLectura(false);
+    });
+
     // 5. Email logs listener (registro de envíos de confirmación)
     const qEmailLogs = query(collection(db, 'email_logs'), where('eventId', '==', id));
     const unsubEmailLogs = onSnapshot(qEmailLogs, (snap) => {
@@ -455,6 +480,7 @@ export default function EventDashboard() {
       unsubOrders();
       unsubTickets();
       unsubDiscounts();
+      unsubRrpp();
       unsubEmailLogs();
       unsubCheckins();
     };
@@ -1103,6 +1129,7 @@ export default function EventDashboard() {
       metodoPago: o.paymentMethod || '',
       origen: o.origen?.source || '',
       campana: o.origen?.campaign || '',
+      rrpp: o.rrpp?.name ? `${o.rrpp.name} (${o.rrpp.code})` : '',
     }));
 
     const headers = [
@@ -1119,6 +1146,7 @@ export default function EventDashboard() {
       { key: 'metodoPago', label: 'Método de pago' },
       { key: 'origen', label: 'Origen' },
       { key: 'campana', label: 'Campaña' },
+      { key: 'rrpp', label: 'RRPP' },
     ];
 
     const csv = toCsv(rows, headers);
@@ -1327,6 +1355,113 @@ El equipo de ENTRÁ`;
 
   // =================== DISCOUNT HANDLERS ===================
 
+  // ============ LINKS DE RRPP ============
+  const rrpp = resumenRrpp(rrppLinks, tickets, orders as any);
+  const origenSitio = typeof window !== 'undefined' ? window.location.origin : 'https://www.entratickets.com';
+
+  const handleCreateRrpp = async () => {
+    if (!event) return;
+    const name = rrppForm.name.trim().replace(/\s+/g, ' ').slice(0, 60);
+    const code = normalizarCodigo(rrppForm.code || sugerirCodigo(name, rrppLinks.map(l => l.code)));
+    if (!name) {
+      setRrppFormError('Poné el nombre de la persona.');
+      return;
+    }
+    if (!code) {
+      setRrppFormError('El código tiene que tener al menos 2 letras o números.');
+      return;
+    }
+    if (rrppLinks.some(l => normalizarCodigo(l.code) === code)) {
+      setRrppFormError('Ese código ya lo tiene otra persona en este evento.');
+      return;
+    }
+    try {
+      setCreatingRrpp(true);
+      setRrppFormError(null);
+      await addDoc(collection(db, 'rrpp_links'), {
+        eventId: event.id,
+        name,
+        code,
+        active: true,
+        createdBy: authUser?.uid || user?.uid,
+        createdAt: Timestamp.now(),
+        updatedAt: Timestamp.now(),
+      });
+      await logAction('CREATE_RRPP_LINK', 'events', event.id, { code });
+      setRrppForm({ name: '', code: '' });
+    } catch (error) {
+      console.error('Error creando link de RRPP:', error);
+      handleFirestoreError(error, OperationType.CREATE, 'rrpp_links');
+      setRrppFormError('No se pudo crear el link. Probá de nuevo en un rato.');
+    } finally {
+      setCreatingRrpp(false);
+    }
+  };
+
+  const handleToggleRrpp = async (linkId: string, activo: boolean) => {
+    try {
+      await updateDoc(doc(db, 'rrpp_links', linkId), { active: !activo, updatedAt: Timestamp.now() });
+      await logAction('TOGGLE_RRPP_LINK', 'rrpp_links', linkId, { active: !activo });
+    } catch (error) {
+      console.error('Error pausando link de RRPP:', error);
+      handleFirestoreError(error, OperationType.UPDATE, `rrpp_links/${linkId}`);
+    }
+  };
+
+  const handleDeleteRrpp = async (linkId: string, code: string) => {
+    if (!confirm(`¿Borrar el link ${code}? Las ventas que ya hizo quedan anotadas en cada orden, pero dejan de sumarse en esta lista.`)) return;
+    try {
+      await deleteDoc(doc(db, 'rrpp_links', linkId));
+      await logAction('DELETE_RRPP_LINK', 'rrpp_links', linkId, { code });
+    } catch (error) {
+      console.error('Error borrando link de RRPP:', error);
+      handleFirestoreError(error, OperationType.DELETE, `rrpp_links/${linkId}`);
+    }
+  };
+
+  const handleCopyRrpp = async (code: string) => {
+    if (!event) return;
+    const url = linkRrpp(origenSitio, eventPath(event), code);
+    try {
+      await navigator.clipboard.writeText(url);
+    } catch {
+      // Navegadores sin permiso de portapapeles: que lo copie a mano.
+      prompt('Copiá el link:', url);
+    }
+    setRrppCopiado(code);
+    setTimeout(() => setRrppCopiado(c => (c === code ? null : c)), 2000);
+  };
+
+  const handleExportRrpp = () => {
+    if (!event) return;
+    const rows = rrpp.filas.map(f => ({
+      nombre: f.name,
+      codigo: f.code,
+      link: linkRrpp(origenSitio, eventPath(event), f.code),
+      estado: f.active ? 'Activo' : 'Pausado',
+      entradas: f.entradas,
+      compras: f.ordenes,
+      recaudado: f.recaudado,
+    }));
+    if (rrpp.sinLink.entradas > 0) {
+      rows.push({ nombre: 'Sin link de RRPP', codigo: '', link: '', estado: '', entradas: rrpp.sinLink.entradas, compras: '' as any, recaudado: rrpp.sinLink.recaudado });
+    }
+    const headers = [
+      { key: 'nombre', label: 'RRPP' },
+      { key: 'codigo', label: 'Código' },
+      { key: 'link', label: 'Link' },
+      { key: 'estado', label: 'Estado' },
+      { key: 'entradas', label: 'Entradas vendidas' },
+      { key: 'compras', label: 'Compras' },
+      { key: 'recaudado', label: 'Recaudado' },
+    ];
+    const csv = toCsv(rows, headers);
+    const safeTitle = (event.title || 'evento').replace(/[^a-zA-Z0-9]+/g, '-').toLowerCase();
+    const today = new Date().toISOString().slice(0, 10);
+    downloadCsv(csv, `rrpp-${safeTitle}-${today}.csv`);
+    logAction('EXPORT_RRPP_CSV', 'events', event.id, { count: rows.length });
+  };
+
   const handleCreateDiscount = async () => {
     if (!event || !authUser) return;
     if (!discountForm.code || discountForm.value <= 0) {
@@ -1452,6 +1587,7 @@ El equipo de ENTRÁ`;
     { key: 'resumen', label: 'Resumen', icon: BarChart3 },
     { key: 'tickets', label: 'Tickets y Capacidad', icon: Ticket },
     { key: 'descuentos', label: 'Descuentos', icon: Tag },
+    { key: 'rrpp', label: 'RRPP', icon: Megaphone },
     { key: 'cortesias', label: 'Cortesías', icon: Gift },
     { key: 'ventas', label: 'Ventas', icon: DollarSign },
     { key: 'asistentes', label: 'Asistentes', icon: Users },
@@ -2462,6 +2598,160 @@ El equipo de ENTRÁ`;
                           <Tag className="w-12 h-12 text-zinc-700 mx-auto mb-4" />
                           <p className="text-zinc-500 font-bold">No hay códigos de descuento creados</p>
                           <p className="text-xs text-zinc-600 mt-1">Creá el primero usando el formulario de la izquierda</p>
+                        </td>
+                      </tr>
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </motion.div>
+      )}
+
+      {/* ==================== RRPP ==================== */}
+      {activeTab === 'rrpp' && (
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-6">
+          <div className="grid gap-6 md:grid-cols-3">
+            {/* Nuevo link */}
+            <div className="md:col-span-1 bg-white/5 rounded-3xl border border-white/10 p-6 h-fit">
+              <h3 className="font-bold text-lg mb-1">Nuevo link de RRPP</h3>
+              <p className="text-xs text-zinc-500 mb-6">
+                Cada relacionista comparte su propio link del evento. Lo que se compra entrando por ahí queda anotado a su nombre. El precio no cambia.
+              </p>
+
+              <div className="space-y-4">
+                <div>
+                  <label className="text-xs text-zinc-500 block mb-1 uppercase font-bold tracking-widest">Nombre</label>
+                  <input
+                    type="text"
+                    placeholder="Ej: Juli Pérez"
+                    value={rrppForm.name}
+                    maxLength={60}
+                    onChange={e => setRrppForm({ ...rrppForm, name: e.target.value })}
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-orange-500/50"
+                  />
+                </div>
+                <div>
+                  <label className="text-xs text-zinc-500 block mb-1 uppercase font-bold tracking-widest">Código del link</label>
+                  <input
+                    type="text"
+                    placeholder={rrppForm.name.trim() ? sugerirCodigo(rrppForm.name, rrppLinks.map(l => l.code)) : 'Ej: JULI'}
+                    value={rrppForm.code}
+                    maxLength={20}
+                    onChange={e => setRrppForm({ ...rrppForm, code: e.target.value.toUpperCase().replace(/[^A-Z0-9-]/g, '') })}
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-orange-500/50 font-mono"
+                  />
+                  <p className="text-[11px] text-zinc-600 mt-1">Si lo dejás vacío, se arma con el nombre.</p>
+                </div>
+
+                {rrppFormError && (
+                  <p className="text-xs font-bold text-red-500">{rrppFormError}</p>
+                )}
+
+                <button
+                  onClick={handleCreateRrpp}
+                  disabled={creatingRrpp || !rrppForm.name.trim()}
+                  className="w-full flex items-center justify-center gap-2 orange-gradient text-white font-bold h-12 rounded-2xl disabled:opacity-50"
+                >
+                  {creatingRrpp ? <Loader2 className="w-5 h-5 animate-spin" /> : <Plus className="w-5 h-5" />}
+                  Crear link
+                </button>
+              </div>
+            </div>
+
+            {/* Ventas por persona */}
+            <div className="md:col-span-2 bg-white/5 rounded-3xl border border-white/10 p-6">
+              <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-4">
+                <div>
+                  <h3 className="font-bold text-lg">Ventas por RRPP</h3>
+                  <p className="text-xs text-zinc-500">
+                    Cuenta las entradas pagas que siguen vigentes. Las cortesías y las devueltas no suman.
+                  </p>
+                </div>
+                <button
+                  onClick={handleExportRrpp}
+                  disabled={rrpp.filas.length === 0}
+                  className="flex items-center gap-2 bg-white/5 border border-white/10 font-bold px-4 py-2 rounded-xl text-xs hover:border-orange-500/30 disabled:opacity-40 disabled:cursor-not-allowed transition shrink-0"
+                >
+                  <Download className="w-3.5 h-3.5" /> Exportar CSV
+                </button>
+              </div>
+
+              {rrppLectura === false && (
+                <p className="text-xs font-bold text-yellow-400 bg-yellow-500/10 border border-yellow-500/20 rounded-xl px-4 py-3 mb-4">
+                  Los links de RRPP todavía no están habilitados en este evento. Escribinos y lo activamos.
+                </p>
+              )}
+
+              <div className="overflow-x-auto">
+                <table className="w-full text-sm">
+                  <thead>
+                    <tr className="border-b border-white/10 text-left">
+                      <th className="p-2 text-xs font-bold uppercase tracking-widest text-zinc-500">RRPP</th>
+                      <th className="p-2 text-xs font-bold uppercase tracking-widest text-zinc-500 text-right">Entradas</th>
+                      <th className="p-2 text-xs font-bold uppercase tracking-widest text-zinc-500 text-right">Recaudado</th>
+                      <th className="p-2 text-xs font-bold uppercase tracking-widest text-zinc-500">Estado</th>
+                      <th className="p-2 text-xs font-bold uppercase tracking-widest text-zinc-500 text-right">Link</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {rrpp.filas.map((f) => (
+                      <tr key={f.id} className="border-b border-white/5">
+                        <td className="p-2">
+                          <p className="font-bold">{f.name}</p>
+                          <p className="font-mono text-xs text-orange-500">{f.code}</p>
+                        </td>
+                        <td className="p-2 text-right font-bold tabular-nums">{f.entradas}</td>
+                        <td className="p-2 text-right tabular-nums">{formatCurrency(f.recaudado)}</td>
+                        <td className="p-2">
+                          <span className={`text-[10px] font-bold uppercase px-2 py-1 rounded-full ${
+                            f.active ? 'bg-green-500/20 text-green-400' : 'bg-yellow-500/20 text-yellow-400'
+                          }`}>
+                            {f.active ? 'Activo' : 'Pausado'}
+                          </span>
+                        </td>
+                        <td className="p-2 text-right">
+                          <div className="flex justify-end gap-1">
+                            <button
+                              onClick={() => handleCopyRrpp(f.code)}
+                              title="Copiar link"
+                              className="p-2 hover:bg-white/5 rounded-xl transition-colors"
+                            >
+                              {rrppCopiado === f.code ? <Check className="w-4 h-4 text-green-500" /> : <Copy className="w-4 h-4 text-zinc-300" />}
+                            </button>
+                            <button
+                              onClick={() => handleToggleRrpp(f.id, f.active)}
+                              title={f.active ? 'Pausar' : 'Activar'}
+                              className="p-2 hover:bg-white/5 rounded-xl transition-colors"
+                            >
+                              {f.active ? <Clock className="w-4 h-4 text-yellow-500" /> : <Check className="w-4 h-4 text-green-500" />}
+                            </button>
+                            <button
+                              onClick={() => handleDeleteRrpp(f.id, f.code)}
+                              title="Borrar"
+                              className="p-2 hover:bg-red-500/10 rounded-xl transition-colors"
+                            >
+                              <Trash className="w-4 h-4 text-red-400" />
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+                    {rrpp.filas.length > 0 && rrpp.sinLink.entradas > 0 && (
+                      <tr className="text-zinc-500">
+                        <td className="p-2 text-xs">Sin link de RRPP</td>
+                        <td className="p-2 text-right tabular-nums">{rrpp.sinLink.entradas}</td>
+                        <td className="p-2 text-right tabular-nums">{formatCurrency(rrpp.sinLink.recaudado)}</td>
+                        <td colSpan={2}></td>
+                      </tr>
+                    )}
+                    {rrpp.filas.length === 0 && (
+                      <tr>
+                        <td colSpan={5} className="p-12 text-center">
+                          <Megaphone className="w-12 h-12 text-zinc-700 mx-auto mb-4" />
+                          <p className="text-zinc-500 font-bold">Todavía no hay links de RRPP</p>
+                          <p className="text-xs text-zinc-600 mt-1">Creá uno por persona con el formulario y pasale el link copiado.</p>
                         </td>
                       </tr>
                     )}

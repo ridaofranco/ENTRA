@@ -178,6 +178,14 @@ service cloud.firestore {
              data.active is bool;
     }
 
+    function isValidRrppLink(data) {
+      return hasOnlyAllowedFields(['eventId', 'name', 'code', 'active', 'createdBy', 'createdAt', 'updatedAt']) &&
+             data.eventId is string &&
+             data.name is string && data.name.size() > 0 && data.name.size() <= 60 &&
+             data.code is string && data.code.matches('^[A-Z0-9-]{2,20}$') &&
+             data.active is bool;
+    }
+
     function isValidEmailLog(data) {
       return hasOnlyAllowedFields(['orderId', 'eventId', 'eventTitle', 'buyerEmail', 'buyerName', 'ticketCount', 'status', 'messageId', 'error', 'createdAt']) &&
              data.buyerEmail is string &&
@@ -410,6 +418,28 @@ service cloud.firestore {
 
       // DELETE: solo el organizador del evento o un admin
       allow delete: if request.auth != null
+        && (get(/databases/$(database)/documents/events/$(resource.data.eventId)).data.organizerId == request.auth.uid || isAdmin());
+    }
+
+    // 11/12/2026 · LINKS DE RRPP (src/lib/rrpp.ts). El productor arma un link por
+    // relacionista; el servidor (Admin SDK) los lee al crear la orden. Solo los ven
+    // y los tocan el productor del evento y un admin: el comprador no los necesita.
+    match /rrpp_links/{linkId} {
+      allow read: if isAuthenticated() && (
+        isAdmin() ||
+        isOwner(get(/databases/$(database)/documents/events/$(resource.data.eventId)).data.organizerId)
+      );
+      allow create: if isAuthenticated()
+        && isValidRrppLink(request.resource.data)
+        && request.resource.data.createdBy == request.auth.uid
+        && exists(/databases/$(database)/documents/events/$(request.resource.data.eventId))
+        && (get(/databases/$(database)/documents/events/$(request.resource.data.eventId)).data.organizerId == request.auth.uid || isAdmin());
+      allow update: if isAuthenticated()
+        && isValidRrppLink(request.resource.data)
+        && request.resource.data.eventId == resource.data.eventId
+        && request.resource.data.code == resource.data.code
+        && (get(/databases/$(database)/documents/events/$(resource.data.eventId)).data.organizerId == request.auth.uid || isAdmin());
+      allow delete: if isAuthenticated()
         && (get(/databases/$(database)/documents/events/$(resource.data.eventId)).data.organizerId == request.auth.uid || isAdmin());
     }
 
