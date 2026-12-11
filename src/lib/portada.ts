@@ -120,9 +120,9 @@ export const PORTADA = {
 
   guiasTitulo: 'Antes de elegir ticketera',
   guias: [
-    { href: '/vender-entradas/comparar-ticketeras', texto: 'Ticketeras en Argentina: cómo comparar comisiones y condiciones' },
+    { href: '/vender-entradas/comparar-ticketeras', texto: 'Comparación de ticketeras en Argentina' },
     { href: '/vender-entradas/transferencia-y-lista-o-ticketera', texto: 'Vender por transferencia y lista o con una ticketera: qué cambia' },
-    { href: '/blog/como-elegir-ticketera-comisiones', texto: 'Cómo elegir una ticketera y qué mirar de las comisiones' },
+    { href: '/blog/como-elegir-ticketera-comisiones', texto: 'Cuánto cobra una ticketera y qué mirar de las comisiones' },
     { href: '/blog/control-de-acceso-dia-del-evento', texto: 'Cómo funciona el control de acceso el día del evento' },
     { href: '/blog', texto: 'Blog de ENTRÁ: todas las notas' },
   ] as Enlace[],

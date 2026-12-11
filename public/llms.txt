@@ -42,7 +42,7 @@ Sitio: https://www.entratickets.com
 - [Inscripción paga a congresos, jornadas y capacitaciones](https://www.entratickets.com/vender-entradas/congresos-y-jornadas)
 - [Vender entradas para shows y eventos infantiles](https://www.entratickets.com/vender-entradas/eventos-infantiles)
 - [Vender por transferencia y lista o con una ticketera: qué cambia](https://www.entratickets.com/vender-entradas/transferencia-y-lista-o-ticketera)
-- [Ticketeras en Argentina: cómo comparar comisiones y condiciones](https://www.entratickets.com/vender-entradas/comparar-ticketeras)
+- [Comparación de ticketeras en Argentina](https://www.entratickets.com/vender-entradas/comparar-ticketeras)
 
 ## Vender entradas por ciudad
 - [Vender entradas en Córdoba: ticketera online para tus eventos](https://www.entratickets.com/vender-entradas/cordoba)
@@ -199,7 +199,7 @@ Sitio: https://www.entratickets.com
 - [Un comprador pide la devolución: cómo reembolsar una entrada](https://www.entratickets.com/blog/reembolsar-una-entrada-a-un-comprador)
 - [Cómo facturar la venta de entradas de un evento si sos monotributista](https://www.entratickets.com/blog/facturar-venta-de-entradas-monotributista)
 - [Cortesías e invitaciones: cuántas dar y cómo controlarlas](https://www.entratickets.com/blog/cortesias-invitaciones-evento-cuantas-dar)
-- [Cómo elegir una ticketera: qué mirar de las comisiones](https://www.entratickets.com/blog/como-elegir-ticketera-comisiones)
+- [Cuánto cobra una ticketera y qué mirar de las comisiones](https://www.entratickets.com/blog/como-elegir-ticketera-comisiones)
 - [Cómo comprar entradas sin que te estafen](https://www.entratickets.com/blog/comprar-entradas-sin-estafas)
 - [Cómo funciona el control de acceso el día del evento](https://www.entratickets.com/blog/control-de-acceso-dia-del-evento)
 - [Qué datos te tiene que dar una ticketera para saber cómo va la venta](https://www.entratickets.com/blog/datos-ventas-ticketera-productor)
