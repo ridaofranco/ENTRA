@@ -51,14 +51,14 @@ function shellOpen(titulo: string, preheader: string): string {
 // `casilla` existe porque el que compra y el que vende no escriben al mismo
 // lado: el comprador va a tuticket@ (su entrada), y el productor a soporte@,
 // que es la casilla que atiende a los que venden con ENTRÁ.
-function shellClose(whatsappMensaje: string, casilla = 'tuticket@entratickets.com'): string {
+function shellClose(whatsappMensaje: string, casilla = 'tuticket@entratickets.com', pieExtra = ''): string {
   return `
     <tr><td style="padding:16px 32px 30px 32px;text-align:center;">
       <p style="margin:0 0 16px 0;font-size:12px;color:#71717A;">&iquest;Alguna duda? Escribinos y lo resolvemos con vos:</p>
       ${botonWhatsApp(whatsappMensaje, 'Escribinos por WhatsApp')}
       <p style="margin:16px 0 0 0;font-size:12px;color:#71717A;">O respond&eacute; este mail:</p>
       <p style="margin:6px 0 0 0;"><a href="mailto:${casilla}" style="color:#EA580C;font-size:13px;font-weight:700;text-decoration:none;">${casilla}</a></p>
-      <p style="margin:14px 0 0 0;font-size:10px;color:#A1A1AA;letter-spacing:0.5px;">entratickets.com &#183; Plataforma de ticketing digital</p>
+      <p style="margin:14px 0 0 0;font-size:10px;color:#A1A1AA;letter-spacing:0.5px;">entratickets.com &#183; Plataforma de ticketing digital</p>${pieExtra}
     </td></tr>
 
   </table>
@@ -504,4 +504,63 @@ export async function sendEventApprovedEmail(d: EventApprovedData): Promise<bool
     console.error('[event-mails] error mandando aviso de aprobación:', e instanceof Error ? e.message : String(e));
     return false;
   }
+}
+
+// ════════════════════════════════════════════════════════════════════════════
+// 6) COMPRA SIN TERMINAR (aviso de carrito, api/_cron-carrito.ts)
+// ════════════════════════════════════════════════════════════════════════════
+// Le llega UNA sola vez a quien dejó su mail en el checkout, fue a pagar y no
+// volvió. No dice precios ni apura con nada que no sea cierto: si de una tanda
+// quedan pocas, lo dice con el número real; si no, no dice nada de stock.
+// El envío está apagado por defecto (AVISO_CARRITO); ver _cron-carrito.ts.
+
+export interface CarritoData {
+  buyerName?: string | null;
+  eventTitle: string;
+  eventDate?: string | null;
+  eventVenue?: string | null;
+  /** Página del evento, con utm para medir cuántas compras se recuperan. */
+  linkCompra: string;
+  /** Link firmado para no recibir más estos avisos. */
+  linkBaja: string;
+  /** Solo si es un número real y chico (src/lib/stock.ts, UMBRAL_POCAS). */
+  quedan?: number | null;
+}
+
+export function asuntoCarrito(d: Pick<CarritoData, 'eventTitle'>): string {
+  return `Tu compra para ${d.eventTitle} quedó sin terminar`;
+}
+
+export function buildCarritoHTML(d: CarritoData): string {
+  const nombre = firstNameOf(d.buyerName);
+  const quedan = Number(d.quedan) > 0 ? Math.floor(Number(d.quedan)) : null;
+  const pie = `
+      <p style="margin:18px 0 0 0;font-size:11px;color:#A1A1AA;line-height:1.5;">Te escribimos porque empezaste una compra en ENTR&Aacute; con este mail. Si no quer&eacute;s recibir m&aacute;s avisos como este, <a href="${esc(d.linkBaja)}" style="color:#71717A;text-decoration:underline;">date de baja ac&aacute;</a>.</p>`;
+
+  return (
+    shellOpen(
+      `Tu compra para ${esc(d.eventTitle)} qued&oacute; sin terminar`,
+      `Empezaste a comprar entradas para ${d.eventTitle} y el pago no se completó.`,
+    ) +
+    hero(
+      { texto: 'Compra sin terminar', bg: '#FFF1E8', color: '#EA580C' },
+      'Falta terminar el pago',
+      `${nombre ? 'Hola, ' + esc(nombre) + '. ' : ''}Empezaste a comprar entradas para este evento y el pago no se lleg&oacute; a completar, as&iacute; que todav&iacute;a no ten&eacute;s ninguna entrada a tu nombre. Si quer&eacute;s ir, termin&aacute; la compra desde la p&aacute;gina del evento.`,
+    ) +
+    eventCard({
+      etiqueta: 'El evento',
+      titulo: d.eventTitle,
+      lineas: [
+        d.eventDate ? `&#128197;&nbsp; ${esc(d.eventDate)}` : null,
+        d.eventVenue ? `&#128205;&nbsp; ${esc(d.eventVenue)}` : null,
+        quedan ? `&#127903;&#65039;&nbsp; ${quedan === 1 ? 'Queda 1 entrada a la venta' : `Quedan ${quedan} entradas a la venta`}` : null,
+      ],
+    }) +
+    botonPrimario(d.linkCompra, 'Terminar la compra') +
+    `
+    <tr><td style="padding:12px 32px 0 32px;text-align:center;">
+      <p style="margin:0;font-size:13px;color:#71717A;line-height:1.6;">Si ya compraste o cambiaste de idea, no hace falta que hagas nada. Es el &uacute;nico aviso que te mandamos por esta compra.</p>
+    </td></tr>` +
+    shellClose(`Hola, quise comprar entradas para ${d.eventTitle} y no pude terminar el pago.`, 'tuticket@entratickets.com', pie)
+  );
 }

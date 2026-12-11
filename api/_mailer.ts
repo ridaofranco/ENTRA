@@ -43,9 +43,15 @@ export function smtpReady(): boolean {
 
 const errText = (e: unknown): string => (e instanceof Error ? e.message : String(e));
 
-async function sendViaResend(opts: {
+// `headers` es opcional y hoy lo usa solo el aviso de carrito (List-Unsubscribe,
+// para que Gmail muestre «Anular suscripción» al lado del remitente). Los mails
+// de siempre no lo mandan y salen exactamente igual que antes.
+type MailOpts = {
   to: string; subject: string; html: string; attachments: Attachment[];
-}): Promise<string | undefined> {
+  headers?: Record<string, string>;
+};
+
+async function sendViaResend(opts: MailOpts): Promise<string | undefined> {
   const resp = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: {
@@ -65,6 +71,7 @@ async function sendViaResend(opts: {
         ...(a.cid ? { content_id: a.cid } : {}),
       })),
       ...(process.env.MAIL_REPLY_TO ? { reply_to: process.env.MAIL_REPLY_TO } : {}),
+      ...(opts.headers ? { headers: opts.headers } : {}),
     }),
     // Resend es rápido: cortamos a los 15 s para no colgar el webhook de pago.
     signal: AbortSignal.timeout(15000),
@@ -77,9 +84,7 @@ async function sendViaResend(opts: {
   return data?.id;
 }
 
-async function sendViaSmtp(opts: {
-  to: string; subject: string; html: string; attachments: Attachment[];
-}): Promise<string | undefined> {
+async function sendViaSmtp(opts: MailOpts): Promise<string | undefined> {
   const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS } = process.env;
   const port = Number(SMTP_PORT) || 465;
   const transporter = nodemailer.createTransport({
@@ -100,13 +105,12 @@ async function sendViaSmtp(opts: {
     subject: opts.subject,
     html: opts.html,
     attachments: opts.attachments,
+    ...(opts.headers ? { headers: opts.headers } : {}),
   });
   return info.messageId;
 }
 
-export async function deliver(opts: {
-  to: string; subject: string; html: string; attachments: Attachment[];
-}): Promise<SendResult> {
+export async function deliver(opts: MailOpts): Promise<SendResult> {
   let resendError: string | undefined;
 
   if (resendReady()) {
