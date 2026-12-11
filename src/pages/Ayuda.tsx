@@ -9,14 +9,16 @@ import { WhatsAppIcon } from '@/src/components/icons/WhatsAppIcon';
 const whatsappNumber = '5491171540675';
 const whatsappUrl = `https://wa.me/${whatsappNumber}?text=Hola!%20Necesito%20ayuda%20con%20una%20entrada%20de%20ENTRÁ`;
 
-const faqs = [
+// nota: la nota del blog que contesta esa pregunta entera (página central de esa búsqueda).
+const faqs: { q: string; a: string; nota?: { href: string; texto: string } }[] = [
   {
     q: '¿Cómo entro a mi evento?',
     a: 'Con el QR de tu entrada, que mostrás desde el celular. Lo tenés en tres lugares: en el mail de confirmación (el QR viene dentro del mensaje y además hay un PDF adjunto con todas las entradas de la compra), en la pantalla de confirmación apenas terminás de comprar, y en "Mis Tickets" dentro de tu perfil. En la puerta se escanea una sola vez: si el mismo código se intenta usar de nuevo, el sistema lo rechaza.'
   },
   {
     q: 'No me llegó la entrada, ¿qué hago?',
-    a: 'La entrada se emite cuando el pago queda aprobado: si Mercado Pago lo dejó pendiente de acreditación, el mail sale solo cuando se acredita. Si el pago ya está aprobado, buscá en tu correo por el nombre del evento o por la palabra ENTRÁ (revisá Spam y, si usás Gmail, la pestaña Promociones). Si aun así no aparece, entrá a tu perfil: la entrada está ahí igual, mirá la pregunta de abajo. Y si escribiste mal tu mail al comprar, escribinos por WhatsApp con tu nombre, tu DNI y el número de orden que quedó en la pantalla de confirmación: esa corrección la hacemos nosotros a mano.'
+    a: 'La entrada se emite cuando el pago queda aprobado: si Mercado Pago lo dejó pendiente de acreditación, el mail sale solo cuando se acredita. Si el pago ya está aprobado, buscá en tu correo por el nombre del evento o por la palabra ENTRÁ (revisá Spam y, si usás Gmail, la pestaña Promociones). Si aun así no aparece, entrá a tu perfil: la entrada está ahí igual, mirá la pregunta de abajo. Y si escribiste mal tu mail al comprar, escribinos por WhatsApp con tu nombre, tu DNI y el número de orden que quedó en la pantalla de confirmación: esa corrección la hacemos nosotros a mano.',
+    nota: { href: '/blog/no-me-llego-la-entrada-al-mail', texto: 'Qué hacer si no te llegó la entrada al mail' }
   },
   {
     q: 'Compré como invitado, sin crear cuenta. ¿Dónde veo mi entrada?',
@@ -24,15 +26,18 @@ const faqs = [
   },
   {
     q: '¿Puedo transferir mi entrada a otra persona?',
-    a: 'Sí, de forma oficial desde "Mis Tickets" en tu perfil. Cargás el nombre, el mail y el teléfono de la persona, y el sistema genera un link de reclamo: le llega por mail y además podés pasárselo vos por WhatsApp. Cuando esa persona lo reclama iniciando sesión con ESE mail, tu código queda invalidado y se genera un QR nuevo a su nombre. Tres cosas a tener en cuenta: solo ese mail puede reclamarlo, no se puede transferir si el evento ya pasó, y el organizador puede tener las transferencias deshabilitadas en su evento.'
+    a: 'Sí, de forma oficial desde "Mis Tickets" en tu perfil. Cargás el nombre, el mail y el teléfono de la persona, y el sistema genera un link de reclamo: le llega por mail y además podés pasárselo vos por WhatsApp. Cuando esa persona lo reclama iniciando sesión con ESE mail, tu código queda invalidado y se genera un QR nuevo a su nombre. Tres cosas a tener en cuenta: solo ese mail puede reclamarlo, no se puede transferir si el evento ya pasó, y el organizador puede tener las transferencias deshabilitadas en su evento.',
+    nota: { href: '/blog/transferir-entrada-a-otra-persona', texto: 'Cómo transferir tu entrada a otra persona' }
   },
   {
     q: '¿Cómo pago y qué me cobran?',
-    a: 'El pago lo procesa Mercado Pago, con los medios que tengas habilitados en tu cuenta al momento de pagar. Sobre el precio de la entrada se suma un cargo por servicio, que incluye el servicio de ENTRÁ y el procesamiento del pago. Ese cargo se muestra en el detalle del checkout antes de que confirmes: el total que ves ahí es el que se cobra, no se agrega nada después. En los eventos gratuitos la reserva no tiene ningún cargo.'
+    a: 'El pago lo procesa Mercado Pago, con los medios que tengas habilitados en tu cuenta al momento de pagar. Sobre el precio de la entrada se suma un cargo por servicio, que incluye el servicio de ENTRÁ y el procesamiento del pago. Ese cargo se muestra en el detalle del checkout antes de que confirmes: el total que ves ahí es el que se cobra, no se agrega nada después. En los eventos gratuitos la reserva no tiene ningún cargo.',
+    nota: { href: '/blog/cargo-por-servicio-en-una-entrada', texto: 'Qué es el cargo por servicio de una entrada' }
   },
   {
     q: 'Se canceló o se reprogramó el evento, ¿qué pasa con mi entrada?',
-    a: 'Cuando un evento se cancela en la plataforma, sale un mail de aviso a todos los que compraron. La política de reintegro la define el organizador, que es el responsable del evento: si pagaste tu entrada, escribinos por WhatsApp y gestionamos la devolución con él. Si en cambio el evento se reprograma, tu entrada sigue siendo válida para la fecha nueva; si no podés ir, la podés transferir.'
+    a: 'Cuando un evento se cancela en la plataforma, sale un mail de aviso a todos los que compraron. La política de reintegro la define el organizador, que es el responsable del evento: si pagaste tu entrada, escribinos por WhatsApp y gestionamos la devolución con él. Si en cambio el evento se reprograma, tu entrada sigue siendo válida para la fecha nueva; si no podés ir, la podés transferir.',
+    nota: { href: '/blog/evento-cancelado-reprogramado-transferir-entrada', texto: 'Evento cancelado o reprogramado: qué pasa con tu entrada' }
   },
   {
     q: 'Soy organizador, ¿cómo publico un evento?',
@@ -147,6 +152,13 @@ export default function Ayuda() {
                         >
                           <div className="px-6 pb-6 pt-1 border-t border-white/5 text-muted-foreground/90 leading-relaxed font-sans text-xs sm:text-sm">
                             <p>{faq.a}</p>
+                            {faq.nota && (
+                              <div className="mt-4">
+                                <a href={faq.nota.href} className="text-primary hover:underline font-heading font-black text-xs uppercase tracking-wider inline-flex items-center gap-1.5">
+                                  {faq.nota.texto} &rarr;
+                                </a>
+                              </div>
+                            )}
                             {faq.q.includes('organizador') && (
                               <div className="mt-4">
                                 <Link to="/productores" className="text-primary hover:underline font-heading font-black text-xs uppercase tracking-wider inline-flex items-center gap-1.5">
