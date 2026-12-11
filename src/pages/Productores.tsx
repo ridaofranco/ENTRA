@@ -60,12 +60,12 @@ export default function Productores() {
               <span className="block text-[10px] font-sans font-black tracking-[0.3em] leading-normal text-primary mb-5">
                 Ticketera para productores de eventos
               </span>
-              Control total <br />
-              <span className="orange-text-gradient">del acceso.</span>
+              Plataforma para <br />
+              <span className="orange-text-gradient">vender entradas</span>
             </h1>
 
             <p className="text-lg md:text-xl text-muted-foreground font-sans max-w-xl leading-relaxed mt-8">
-              Cobrás el 100% de cada entrada, validás en la puerta en tiempo real y tu data es tuya. Sin intermediarios ni trabas de setup.
+              Cargás tu evento sin costo, vendés las entradas con un link y cobrás el 100% del precio que ponés, porque el cargo de servicio lo paga quien compra. El día del evento validás cada QR desde el celular y la base de compradores te la podés descargar.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-3 mt-8">
