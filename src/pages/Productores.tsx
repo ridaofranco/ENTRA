@@ -150,36 +150,36 @@ export default function Productores() {
       {/* 2. QUÉ TE DA (concreto, sin épica) */}
       <section className="max-w-7xl mx-auto px-6 py-16 border-t border-white/5">
         <div className="mb-16">
-          <span className="block text-[10px] font-bold text-primary uppercase tracking-[0.2em] font-sans">Propuesta de Valor</span>
+          <span className="block text-[10px] font-bold text-primary uppercase tracking-[0.2em] font-sans">Para productores</span>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-heading font-black tracking-tighter uppercase text-white mt-5" style={{ lineHeight: '1.15' }}>
-            Infraestructura para operar sin fallas.
+            Qué incluye ENTRÁ
           </h2>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {[
             {
-              title: "Control de acceso en tiempo real.",
-              desc: "Escaneás cada QR en la puerta desde el celular. Validás una vez. Sabés quién entró y cuándo."
+              title: "La puerta",
+              desc: "En la puerta escaneás cada QR con el celular. Cada entrada se valida una sola vez y en el panel ves quién entró y a qué hora."
             },
             {
-              title: "Menos fraude.",
-              desc: "QR único por entrada que se invalida al transferirse. No se clona, no se revende trucho."
+              title: "Las entradas",
+              desc: "Cada entrada tiene su propio QR. Si el comprador la transfiere, el QR viejo deja de servir, así que una captura reenviada no entra dos veces."
             },
             {
-              title: "Cobros claros.",
-              desc: "Vos cobrás el 100% de tu precio. Los costos los paga el comprador, a la vista, sin sorpresas."
+              title: "El cobro",
+              desc: "Cobrás el 100% del precio que ponés a cada entrada. Los costos de servicio y de procesamiento los paga el comprador y los ve antes de pagar."
             },
             {
-              title: "Tu data, tuya.",
-              desc: "Quién compró, cuándo y qué. Exportable. No queda atrapada en la ticketera del evento."
+              title: "Tus compradores",
+              desc: "En el panel tenés quién compró, cuándo y qué entrada, y lo podés exportar para avisarles de tu próxima fecha."
             },
             {
-              title: "Todo en un solo lugar.",
-              desc: "Crear evento, cupos, descuentos, cortesías, control de puerta. Simple y sin vueltas."
+              title: "El panel",
+              desc: "Desde el mismo panel cargás el evento, armás los tipos de entrada con su cupo, creás códigos de descuento y mandás cortesías."
             },
             {
-              title: "Tu evento, con tu nombre.",
+              title: "La página del evento",
               desc: "La página de venta muestra tu flyer, tu nombre como organizador y los datos de tu evento, y la compartís con tu propio link."
             }
           ].map((item, i) => (
@@ -211,10 +211,10 @@ export default function Productores() {
           <div className="lg:col-span-5">
             <span className="block text-[10px] font-bold text-primary uppercase tracking-[0.3em] font-sans">PROCESO</span>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-heading font-black tracking-tighter uppercase text-white mt-5" style={{ lineHeight: '1.15' }}>
-              Cómo empezás.
+              Cómo empezás
             </h2>
             <p className="text-muted-foreground font-sans text-sm max-w-sm leading-relaxed mt-6">
-              Diseñado para no perder tiempo en setups complejos ni llamadas eternas. Arrancás y listo.
+              Te creás la cuenta desde la web y cargás el evento vos, sin llamadas previas. Si te trabás en algún paso, nos escribís por WhatsApp.
             </p>
           </div>
 
@@ -222,8 +222,8 @@ export default function Productores() {
             {[
               "Creás tu cuenta y activás el panel de productor.",
               "Cargás tu evento.",
-              "Compartís el link — tu público compra sin crearse cuenta.",
-              "Cobrás y controlás la puerta."
+              "Compartís el link del evento y tu público compra sin crearse una cuenta.",
+              "El día del evento escaneás los QR en la puerta desde el celular."
             ].map((step, idx) => (
               <motion.div
                 key={idx}
@@ -248,12 +248,12 @@ export default function Productores() {
       {/* 4. PRECIOS EXPLICADO & BENEFICIOS LISTS (Clean, transparent, premium) */}
       <section className="max-w-7xl mx-auto px-6 py-16 space-y-16">
         <div className="text-center max-w-2xl mx-auto">
-          <span className="block text-[10px] font-bold text-primary uppercase tracking-[0.3em] font-sans">CONTRATO CLARO</span>
+          <span className="block text-[10px] font-bold text-primary uppercase tracking-[0.3em] font-sans">Cobros</span>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-heading font-black tracking-tighter uppercase text-white mt-5" style={{ lineHeight: '1.15' }}>
-            Vos cobrás el 100%. Siempre.
+            Cómo se cobra
           </h2>
           <p className="text-muted-foreground font-sans text-sm leading-relaxed mt-6">
-            Sin costos ocultos ni cargos sorpresa. El precio que fijás es el que recibís en tu bolsillo, limpio.
+            El precio que ponés a cada entrada es el que cobrás. El cargo por servicio y el procesamiento del pago los paga el comprador, que los ve desglosados antes de pagar.
           </p>
         </div>
 
@@ -261,20 +261,16 @@ export default function Productores() {
           {/* Prices visual layout */}
           <Card className="glass p-8 rounded-3xl border-white/5 bg-white/[0.01] space-y-6">
             <h3 className="text-lg font-heading font-bold text-primary uppercase tracking-wider">
-              Estructura Transparente
+              Quién paga qué
             </h3>
             <ul className="space-y-4 text-sm text-muted-foreground font-sans font-medium">
               <li className="flex gap-3 items-start">
                 <Check className="w-4 h-4 text-primary flex-shrink-0 mt-0.5" />
-                <span><strong>El organizador cobra el 100%:</strong> Ponés tu entrada al precio que querés y recibís ese precio exacto, completo. La comisión no sale de tu bolsillo.</span>
+                <span><strong>El organizador</strong> pone el precio de cada entrada y cobra ese precio completo. La comisión no se descuenta de lo que cobrás.</span>
               </li>
               <li className="flex gap-3 items-start">
                 <Check className="w-4 h-4 text-primary flex-shrink-0 mt-0.5" />
-                <span><strong>El comprador ve todo antes de pagar:</strong> Los costos de servicio y procesamiento los paga el comprador, con el desglose a la vista en el checkout. Cero cargos sorpresa.</span>
-              </li>
-              <li className="flex gap-3 items-start">
-                <Check className="w-4 h-4 text-primary flex-shrink-0 mt-0.5" />
-                <span><strong>Sin sorpresas, sin letra chica:</strong> Lo que ve el comprador es lo que paga. Lo que ponés vos es lo que cobrás.</span>
+                <span><strong>El comprador</strong> paga los costos de servicio y de procesamiento, y en la pantalla de pago los ve separados del precio de la entrada.</span>
               </li>
             </ul>
           </Card>
@@ -287,9 +283,9 @@ export default function Productores() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-muted-foreground font-sans">
               {[
                 "Publicación ilimitada",
-                "Emisión de QR libre",
+                "QR para cada entrada",
                 "Control de acceso integrado",
-                "Stock en vivo y real",
+                "Cupos que se actualizan con cada venta",
                 "Descuentos y cortesías",
                 "Transferencia oficial",
                 "Exportar base de datos",
@@ -313,13 +309,13 @@ export default function Productores() {
       <section className="bg-black py-32 border-t border-white/5 text-center px-6">
         <div className="max-w-4xl mx-auto">
           <Badge className="orange-gradient border-none text-white uppercase tracking-widest text-[10px] px-4 py-1.5 font-heading font-black">
-            COMENZAR AHORA
+            Para empezar
           </Badge>
           <h2 className="text-3xl sm:text-4xl md:text-6xl font-heading font-black tracking-tighter uppercase text-white mt-6" style={{ lineHeight: '1.15' }}>
-            Producí con ENTRÁ.
+            Cargá tu evento
           </h2>
           <p className="text-muted-foreground font-sans text-sm max-w-md mx-auto leading-relaxed mt-6">
-            Creás tu cuenta y cargás tu evento ahora mismo, sin costo. Lo revisamos y lo publicamos, normalmente el mismo día. Cobrás el 100% neto de cada entrada desde el primero.
+            Crear la cuenta y cargar el evento no tiene costo. Antes de publicarlo lo revisamos, y desde la primera venta cobrás el precio completo de cada entrada.
           </p>
           <div className="flex flex-col sm:flex-row sm:flex-wrap justify-center gap-3 mt-10 max-w-md mx-auto sm:max-w-none">
             <Link to="/crear-evento" className="w-full sm:w-auto">
