@@ -174,9 +174,9 @@ const es = {
     agotado: 'AGOTADO',
     ultimos: 'ÚLTIMOS ACCESOS',
     vacioTitulo: 'Pronto',
-    vacioTexto: 'Lo que viene se anuncia acá. Volvé pronto, se vienen cosas buenas.',
+    vacioTexto: 'Ahora no hay eventos a la venta. Los próximos se publican en esta cartelera.',
     organizasKicker: '¿Organizás eventos?',
-    organizasTexto: 'Control total del acceso, cobros claros y tu data, en un solo lugar.',
+    organizasTexto: 'Vendés las entradas, cobrás el 100% de tu precio y controlás la puerta desde el celular.',
     organizasCta: 'Para productores',
     verEventos: 'Ver eventos',
   },
@@ -185,20 +185,20 @@ const es = {
     tituloA: 'Lo que ',
     tituloB: 'viene.',
     bajada:
-      'Comprá tus entradas en segundos, con precio claro desde el principio y un QR oficial que nadie te puede clonar.',
+      'Comprás la entrada sin crearte una cuenta, ves el total antes de pagar y te llega por mail con un QR que se valida una sola vez en la puerta.',
     porQueTitulo: 'Por qué comprar en ENTRÁ',
     beneficios: [
       {
-        titulo: 'Precio claro de entrada.',
-        desc: 'Ves cada peso desde el inicio. El costo total está a la vista, sin cargos fantasma de último momento en el checkout.',
+        titulo: 'El precio',
+        desc: 'Antes de confirmar ves el precio de la entrada y el cargo por servicio por separado. El total que aparece ahí es el que se cobra.',
       },
       {
-        titulo: 'Tu entrada segura.',
-        desc: 'QR único por entrada, se escanea una sola vez. Si decidís no ir, la transferís de forma oficial y el QR viejo deja de servir.',
+        titulo: 'La entrada',
+        desc: 'Cada entrada tiene su propio QR y se escanea una sola vez. Si al final no vas, la transferís desde tu perfil y el QR viejo deja de servir.',
       },
       {
-        titulo: 'Comprá sin crearte cuenta.',
-        desc: 'No necesitás validar mails ni recordar contraseñas. Pagás con Mercado Pago como invitado y te enviamos tu QR al mail.',
+        titulo: 'Sin cuenta',
+        desc: 'Podés comprar como invitado, sin validar el mail ni inventar una contraseña. Pagás con Mercado Pago y el QR te llega por mail.',
       },
     ],
     buscarPlaceholder: 'Buscá por evento, artista o lugar...',
@@ -227,7 +227,7 @@ const es = {
     badgeUltimas: 'ÚLTIMAS ENTRADAS',
     ctaOrganizasTitulo: '¿Organizás eventos?',
     ctaOrganizasBajada:
-      'Vendé tus entradas en ENTRÁ y cobrá el 100% neto del valor de tu ticket sin costos sorpresivos.',
+      'Si vendés tus entradas en ENTRÁ cobrás el 100% del precio que ponés, y el cargo por servicio lo paga quien compra.',
     ctaOrganizasBoton: 'Quiero vender entradas',
     ctaOrganizasDuda: 'Tengo una duda',
     // Texto que se precarga en el WhatsApp del CTA de productores.
@@ -488,9 +488,9 @@ const en: typeof es = {
     agotado: 'SOLD OUT',
     ultimos: 'LAST TICKETS',
     vacioTitulo: 'Soon',
-    vacioTexto: 'Whatever is coming gets announced right here. Check back soon.',
+    vacioTexto: 'There are no events on sale right now. New ones are published on this page.',
     organizasKicker: 'Do you organise events?',
-    organizasTexto: 'Full control of the door, clear payouts and your data, all in one place.',
+    organizasTexto: 'You sell the tickets, receive 100% of your price and check people in at the door from your phone.',
     organizasCta: 'For organisers',
     verEventos: 'See events',
   },
@@ -499,20 +499,20 @@ const en: typeof es = {
     tituloA: 'Coming ',
     tituloB: 'up.',
     bajada:
-      'Get your tickets in seconds, with the full price upfront and an official QR code no one can clone.',
+      'You can buy without creating an account, you see the total before paying, and the ticket arrives by email with a QR code that is scanned only once at the door.',
     porQueTitulo: 'Why buy on ENTRÁ',
     beneficios: [
       {
-        titulo: 'Clear pricing, upfront.',
-        desc: 'You see every peso from the start. The total cost is in plain sight, with no surprise fees at the last step of checkout.',
+        titulo: 'The price',
+        desc: 'Before you confirm, you see the ticket price and the service fee separately. The total shown there is what you are charged.',
       },
       {
-        titulo: 'Your ticket, secured.',
-        desc: "A unique QR code that can't be cloned. If you can't make it, transfer it officially and your old code stops working.",
+        titulo: 'The ticket',
+        desc: "Each ticket has its own QR code and is scanned only once. If you can't go, you transfer it from your profile and the old code stops working.",
       },
       {
-        titulo: 'Buy without an account.',
-        desc: 'No email verification, no passwords to remember. Pay with Mercado Pago as a guest and we email you your QR code.',
+        titulo: 'No account needed',
+        desc: 'You can buy as a guest, without verifying your email or creating a password. You pay with Mercado Pago and the QR code arrives by email.',
       },
     ],
     buscarPlaceholder: 'Search by event, artist or venue...',
@@ -541,7 +541,7 @@ const en: typeof es = {
     badgeUltimas: 'LAST TICKETS',
     ctaOrganizasTitulo: 'Do you run events?',
     ctaOrganizasBajada:
-      'Sell your tickets on ENTRÁ and keep 100% of your ticket price, with no surprise costs.',
+      'If you sell your tickets on ENTRÁ you receive 100% of the price you set, and the service fee is paid by the buyer.',
     ctaOrganizasBoton: 'I want to sell tickets',
     ctaOrganizasDuda: 'I have a question',
     ctaOrganizasWhatsapp: "Hi! I'd like to sell my events with ENTRÁ",
