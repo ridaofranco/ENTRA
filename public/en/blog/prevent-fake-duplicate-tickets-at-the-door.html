@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0a0a0a" />
   <meta name="color-scheme" content="dark" />
   <title>How to Prevent Fake and Duplicate Tickets | ENTRÁ</title>
-  <meta name="description" content="Real ticket fraud is not forgery: it is the same ticket used twice. How a unique QR code validated in real time stops it, and the door protocol your team needs." />
+  <meta name="description" content="Most ticket fraud is the same ticket used twice. How a unique QR code validated in real time stops it, and the door protocol your team needs." />
   <link rel="canonical" href="https://www.entratickets.com/en/blog/prevent-fake-duplicate-tickets-at-the-door" />
   <!-- hreflang:inicio (lo escribe scripts/blog-i18n.mjs, no tocar a mano) -->
   <link rel="alternate" hreflang="es-AR" href="https://www.entratickets.com/blog/entradas-truchas-duplicadas-puerta" />
@@ -23,7 +23,7 @@
   <meta property="og:site_name" content="ENTRÁ" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:title" content="How to stop fake and duplicate tickets at the door" />
-  <meta property="og:description" content="Real ticket fraud is not forgery: it is the same ticket used twice. How a unique QR code validated in real time stops it, and the door protocol your team needs." />
+  <meta property="og:description" content="Most ticket fraud is the same ticket used twice. How a unique QR code validated in real time stops it, and the door protocol your team needs." />
   <meta property="og:url" content="https://www.entratickets.com/en/blog/prevent-fake-duplicate-tickets-at-the-door" />
   <meta property="og:image" content="https://www.entratickets.com/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -32,7 +32,7 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "How to stop fake and duplicate tickets at the door",
-  "description": "Real ticket fraud is not forgery: it is the same ticket used twice. How a unique QR code validated in real time stops it, and the door protocol your team needs.",
+  "description": "Most ticket fraud is the same ticket used twice. How a unique QR code validated in real time stops it, and the door protocol your team needs.",
   "inLanguage": "en",
   "datePublished": "2026-07-29",
   "dateModified": "2026-11-06",
@@ -119,9 +119,12 @@
 
       <p class="pais" style="font-size:.95rem;opacity:.9;border-left:3px solid rgba(255,255,255,.25);padding-left:.9rem;">A note before you start: <b>ENTRÁ is an Argentine ticketing platform</b>. It sells tickets for events held in Argentina, priced in Argentine pesos (ARS). What this guide says applies to any ticketing platform; when it describes how ENTRÁ works, it means in Argentina.</p>
 
+<h2>How do you prevent fake and duplicate tickets at the door?</h2>
+<p>Give each ticket a unique QR code and validate it in real time, so the scanner rejects it the second time and shows when it was first used. Add the official transfer, so people who can't go have a legitimate way to pass the ticket on, and a door protocol for rejected tickets.</p>
+
 <p>Someone sends a screenshot of the QR on WhatsApp so a friend can get in. Someone resells a ticket they already used. Someone forwards the purchase email to three people. In all three cases the code is legitimate: what fails is not the paper, it is the control.</p>
 
-      <h2>The problem is not the paper, it is the control</h2>
+      <h2>Paper tickets and real-time control</h2>
       <p>A ticket printed by the best printer in town can be photocopied. A QR can be screenshotted. No format is secure on its own. <b>The only thing that makes a ticket secure is a code that is unique, single use and validated against a database shared by every door.</b></p>
       <p>That is the difference with a paper list: a list does not stop the same ticket from being used twice, leaves no record of what time each person came in, and creates queues at volume.</p>
 
@@ -144,15 +147,15 @@
         <li><b>Spotting patterns</b>: if lots of duplicates show up for the same ticket type or the same sale, there is something to look into.</li>
       </ol>
 
-      <h2>Losing the internet cannot bring down the door</h2>
+      <h2>If the internet drops</h2>
       <p>This is the question that separates serious control from the rest. At ENTRÁ the scanner <b>marks the ticket as used in its local cache instantly</b>, so the next scan of the same QR sees it as used even without a connection, and it syncs with the server on its own when the connection comes back.</p>
-      <p>That said: a contingency is a plan, not a feature. An event with thousands of people saturates the mobile network. You should still bring backup connectivity and test it before the doors open, not when there is already a queue.</p>
+      <p>Even so, plan for it with your team. An event with thousands of people saturates the mobile network. You should still bring backup connectivity and test it before the doors open, not when there is already a queue.</p>
 
       <h2>Give your audience a legitimate way</h2>
       <p>Many of the screenshots going around are not bad faith: it is people who cannot go and want to pass the ticket on. If you do not give them a way to do it, they will do it anyway, badly.</p>
       <p>That is why it matters to enable <b>official transfer</b>: when a ticket is transferred, the old code is invalidated and a new QR is generated for the person receiving it. The old screenshot stops working on its own. It is how you cut fraud without fighting your audience.</p>
 
-      <h2>Technology is half of it: the protocol is the other half</h2>
+      <h2>The door protocol</h2>
       <p>The system tells you the QR is a duplicate. What happens next is down to your operation, and it is worth having it written down <b>before</b> the event:</p>
       <ul>
         <li><b>Who decides.</b> So door staff do not have to improvise or go looking for someone.</li>
