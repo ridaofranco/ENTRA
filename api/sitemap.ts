@@ -183,6 +183,8 @@ const FIJAS: Array<[string, string, string]> = [
   ['/vender-entradas/eventos-deportivos', 'monthly', '0.7'],
   ['/vender-entradas/transferencia-y-lista-o-ticketera', 'monthly', '0.7'],
   ['/vender-entradas/comparar-ticketeras', 'monthly', '0.7'],
+  ['/vender-entradas/alternativa-a-passline', 'monthly', '0.6'],
+  ['/vender-entradas/alternativa-a-venti', 'monthly', '0.6'],
   ['/vender-entradas/bariloche', 'monthly', '0.7'],
   ['/vender-entradas/jujuy', 'monthly', '0.7'],
   ['/vender-entradas/san-juan', 'monthly', '0.7'],
